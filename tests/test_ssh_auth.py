@@ -130,7 +130,8 @@ def test_probe_reports_ssh_banner_and_origin():
         assert r.diagnosis.startswith("✅")
     finally:
         srv.close()
-    closed = probe("127.0.0.1", 1, timeout=2)
+    # Windows reintenta ~2 s antes de reportar "rechazado": se da margen suficiente
+    closed = probe("127.0.0.1", 1, timeout=8)
     assert closed.tcp == "rechazado" and "rechaza" in closed.diagnosis
 
 
