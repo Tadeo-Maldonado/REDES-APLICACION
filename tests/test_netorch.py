@@ -195,6 +195,13 @@ def test_cisco_port_channel_absorbed():
     assert rows["Gi1/0/48"].category == "Miembro de LAG / Port-channel"
 
 
+def _down_if_10_9_9_9(target):
+    """Sesión demo, salvo el host 10.9.9.9 que simula un switch que no responde."""
+    if target.host == "10.9.9.9":
+        raise TimeoutError("TCP connection to device failed.")
+    return DemoSession(target)
+
+
 def test_run_many_parallel_isolates_failures(db):
     from netorch.engine import run_many
     pid = db.create_project("multi")
@@ -202,7 +209,7 @@ def test_run_many_parallel_isolates_failures(db):
                for i, (plat, ip) in enumerate(DEMOS)]
     targets.append(Target(host="10.9.9.9", platform="cisco_nxos", username="t", name="SW-SIN-DEMO"))
     seen = []
-    ids = run_many(db, pid, targets, ["show version"], session_factory=DemoSession,
+    ids = run_many(db, pid, targets, ["show version"], session_factory=_down_if_10_9_9_9,
                    progress=lambda i, msg, frac: seen.append(i), max_workers=3)
     runs = [db.get_run(i) for i in ids]
     assert [r["status"] for r in runs] == ["ok"] * 4 + ["error"]   # uno falla, los demás siguen
@@ -340,7 +347,7 @@ def test_reports_with_nothing_or_only_failures(db):
     from netorch.report import build_report_data, export_files
     pid = db.create_project("vacío")
     rid = run_collection(db, pid, Target(host="10.9.9.9", platform="cisco_nxos", username="t"),
-                         [], session_factory=DemoSession)          # sin demo -> error
+                         [], session_factory=_down_if_10_9_9_9)    # switch caído -> error
     rd = build_report_data(db, [db.get_run(rid)], "vacío", "prueba")
     files = export_files(db, rd)
     assert b"No se pudo recolectar" in files["reporte.html"]
@@ -480,3 +487,16 @@ def test_old_database_gets_mac_list_column(tmp_path):
     Storage(path)
     cols = {r[1] for r in sqlite3.connect(path).execute("PRAGMA table_info(port_rows)")}
     assert "mac_list" in cols
+
+
+def test_schema_version_and_newer_db_refused(tmp_path):
+    import sqlite3
+    from netorch.storage import SCHEMA_VERSION
+    db = Storage(tmp_path / "v.db")
+    assert db.schema_version() == SCHEMA_VERSION
+    Storage(tmp_path / "v.db")                                   # reabrir no duplica nada
+    c = sqlite3.connect(tmp_path / "v.db")
+    c.execute("INSERT INTO schema_version(version) VALUES (?)", (SCHEMA_VERSION + 1,)); c.commit()
+    c.close()
+    with pytest.raises(RuntimeError, match="más nueva"):
+        Storage(tmp_path / "v.db")

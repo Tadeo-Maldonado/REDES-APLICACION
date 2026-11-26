@@ -1,7 +1,12 @@
 # NetOrch 2.0 — Administración masiva de switches con red de seguridad
 
-Documento de diseño. Estado: **borrador para revisión** (antes de escribir código).
+Documento de diseño. Estado: **aprobado en lo general — fase F0 en curso**.
 Fecha: 2026-11-26.
+
+> **Regla número uno: primero visibilidad, luego administración.** La administración es un
+> módulo **añadido y separado**. La visibilidad actual (recolección, mapeo, hallazgos, reportes,
+> diagrama) no se mueve ni se reescribe, y queda protegida por pruebas de regresión que deben
+> pasar antes de cualquier cambio al código.
 
 ---
 
@@ -35,8 +40,13 @@ Fuera de la v1: comandos libres en masa, firmware, ACLs, routing.
 | Credenciales | Se guardan **cifradas**, nunca en texto plano |
 | Red | La app usa **solo los puertos estrictamente necesarios** |
 | Gestión del switch | Puede ser por SVI (VLAN) o por interfaz (puerto L3 / mgmt): ambas válidas |
-| Laboratorio | 3 switches físicos disponibles para pruebas |
+| Laboratorio | 3 switches **Cisco Catalyst** físicos (ya validados en visibilidad), **con acceso por consola** |
 | Auditoría | Comentario opcional por cambio + bitácora automática (sin ticket obligatorio) |
+| Verificación que no cuadra | `REQUIERE_ATENCIÓN` **con el motivo** (qué se esperaba, qué hay y la salida del switch) + deshacer con un clic |
+| Acceso a la app | Solo desde la laptop de Litch (`127.0.0.1`); HTTPS queda como opción futura |
+| Prioridad de marcas | Ninguna: todas las plataformas por igual; cada una se habilita al pasar su matriz de laboratorio |
+| Ventana de confirmación | 10 min por defecto (ajustable); si no se confirma → se revierte |
+| Relación con la visibilidad | Módulo aparte; la visibilidad no cambia (ver regla número uno) |
 
 ---
 
@@ -81,20 +91,23 @@ flowchart LR
   su inverso, detectar sus capacidades de rollback y verificar.
 - **Una sola instancia** del motor (bloqueo de archivo) para que nunca haya dos ejecutando lo mismo.
 
-Reorganización del código actual:
+Organización del código: **la visibilidad no se mueve**. Todo lo nuevo vive en paquetes
+aparte y reutiliza la visibilidad solo como librería (lectura de estado, parsers, conexión SSH):
 
 ```
-netorch/
-  core/        modelos, configuración, migraciones de BD (tabla schema_version)
+netorch/                 ← visibilidad actual, sin cambios de estructura
+  engine.py, parsers/, classifier.py, findings.py, report.py, topology.py, oui.py, ...
+netorch/admin/           ← NUEVO
   auth/        usuarios, sesiones, roles
   vault/       credenciales cifradas
   inventory/   equipos, sitios, etiquetas, perfiles de credenciales
-  drivers/     cisco_ios, cisco_xe, cisco_nxos, cisco_smb, aruba_aoss, aruba_aoscx, alcatel_aos
-  discovery/   lo que hoy existe: recolección, parsers, clasificador, hallazgos, OUI
+  drivers/     plantillas, comandos inversos, capacidades de rollback por plataforma
   changes/     modelo de cambio, plan, guardas, máquina de estados, motor
-  reports/     reportes, diagrama, exportación
-app.py         interfaz
+app.py                   ← la pestaña «Administración» solo aparece si se habilita
 ```
+
+La pestaña de administración se activa con un interruptor de configuración (apagado por
+defecto). Con el interruptor apagado, la app se ve y se comporta exactamente como hoy.
 
 ---
 
@@ -130,7 +143,7 @@ flowchart TD
 | `POR_CONFIRMAR` | Todo bien; temporizador sigue armado hasta que el operador confirme |
 | `CONFIRMADO` | Temporizador desarmado + `write memory` |
 | `REVERTIDO` | Volvió a la configuración original (se registra el mecanismo usado) |
-| `REQUIERE_ATENCIÓN` | Responde, pero la verificación no cuadra; se ofrece *deshacer* con un clic |
+| `REQUIERE_ATENCIÓN` | Responde, pero la verificación no cuadra. Se muestra **el motivo**: qué se esperaba, qué se encontró y la salida exacta del switch (p. ej. `% Invalid input`, VLAN reservada, puerto en modo trunk). Se ofrece *deshacer* con un clic |
 | `OMITIDO` | No se ejecutó (bloqueo en pre-check o lote detenido) |
 
 Cada transición se escribe en la BD **antes** de actuar, para poder reanudar.
@@ -320,8 +333,8 @@ Las migraciones son numeradas y automáticas al arrancar (como ya se hizo con `m
 
 | Fase | Contenido | Escritura en switches |
 |---|---|---|
-| F0 Cimientos | Reorganizar código, migraciones, CI, motor como proceso aparte, endurecer Streamlit | No |
-| F1 Usuarios y bóveda | Login, roles, proyectos por usuario, credenciales cifradas, inventario persistente, más modelos Cisco (lectura) | No |
+| F0 Cimientos ✅ | **Pruebas de regresión de la visibilidad**, CI, migraciones versionadas, endurecer Streamlit (solo localhost, sin telemetría), demo y corrección de NX-OS | No |
+| F1 Usuarios y bóveda | Login, roles, proyectos por usuario, credenciales cifradas, inventario persistente, más modelos Cisco (lectura), motor como proceso aparte | No |
 | F2 Cambios en simulación | Objeto Cambio, plantillas, guardas, vista previa, ejecución contra el switch simulado | Solo simulado |
 | F3 Laboratorio | Ejecución real **solo en switches etiquetados `lab`**, detección de capacidades y rollback por plataforma | Solo `lab` |
 | F4 Producción controlada | Se quita la restricción `lab` por plataforma, una vez que esa plataforma pasa la matriz de laboratorio | Sí, por plataforma validada |
@@ -332,11 +345,5 @@ Una plataforma que no se pudo probar en laboratorio **no** se habilita para escr
 
 ## 11. Preguntas abiertas
 
-1. **Modelos y versiones exactas de los 3 switches de laboratorio.** ¿Alguno tiene acceso por
-   consola para recuperarlo si una prueba sale mal?
-2. **Ventana de confirmación por defecto**: propuesta 10 min; si no se confirma → **revertir**.
-3. **Si el switch responde pero la verificación no cuadra** (ej. la VLAN no quedó): propuesta
-   *marcar «requiere atención» y ofrecer deshacer con un clic*, no automático.
-4. **¿La app se usará solo desde tu laptop o desde otras PCs?** (Lo segundo requiere HTTPS.)
-5. **Modelos Cisco más comunes en tus clientes**, para priorizar: 2960-X, 9200/9300,
-   Catalyst 1200/1300/CBS350, IE industriales…
+1. Modelo exacto y versión de IOS / IOS-XE de los 3 Catalyst de laboratorio (la app lo leerá
+   con `show version` en F1 para decidir el mecanismo de rollback).

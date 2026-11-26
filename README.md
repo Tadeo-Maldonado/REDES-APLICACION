@@ -234,7 +234,19 @@ equipos modernos siguen negociando algoritmos modernos. Verificado contra OpenSS
   base local. Trata `data/netorch.db` como información sensible.
 - Los nombres que anuncian los equipos por CDP/LLDP se neutralizan antes de dibujarlos.
 
-## Pruebas
+## Pruebas y protección de la visibilidad
+
+- `tests/test_visibilidad_regresion.py` compara todo lo que muestra la visibilidad (mapeo por
+  puerto de cada plataforma, hallazgos, cruces de IP, topología, reportes) contra una
+  fotografía guardada en `tests/golden/visibilidad.json`. Si un cambio la altera, la prueba
+  falla y dice exactamente qué cambió. Solo si el cambio es intencional:
+  `python tools/update_golden.py` (y revisar el diff).
+- GitHub Actions corre las pruebas en Windows y Linux (Python 3.11 y 3.14) en cada push.
+- La base de datos usa migraciones numeradas (`schema_version`); una base de una versión más
+  nueva de la app se rechaza en lugar de dañarse.
+- `.streamlit/config.toml`: la app solo escucha en `127.0.0.1` y sin telemetría.
+
+Para correr las pruebas:
 
 ```bash
 pytest -q

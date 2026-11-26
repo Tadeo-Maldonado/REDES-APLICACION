@@ -1,0 +1,11 @@
+
+--------------------------------------------------------------------------------
+Port          Name               Status    Vlan      Duplex  Speed   Type
+--------------------------------------------------------------------------------
+mgmt0         --                 connected routed    full    1000    --
+Eth1/1        ESX01-vmnic0       connected 10        full    10G     10Gbase-SR
+Eth1/2        SRV-BACKUP         connected 10        full    10G     10Gbase-SR
+Eth1/3        --                 notconnec 10        auto    auto    10Gbase-SR
+Eth1/49       UPLINK-CORE-A      connected trunk     full    10G     10Gbase-SR
+Eth1/50       UPLINK-CORE-B      connected trunk     full    10G     10Gbase-SR
+Po10          UPLINK-CORE        connected trunk     full    10G     --

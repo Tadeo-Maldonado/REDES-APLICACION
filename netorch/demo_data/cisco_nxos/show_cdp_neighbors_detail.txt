@@ -1,0 +1,20 @@
+----------------------------------------
+Device ID:SW-CORE-MTY(FOC2311X0AB)
+System Name: SW-CORE-MTY
+
+Interface address(es):
+    IPv4 Address: 10.0.0.1
+Platform: cisco C9300-48P, Capabilities: Router Switch IGMP Filtering
+Interface: Ethernet1/49, Port ID (outgoing port): TenGigabitEthernet1/1/2
+Holdtime: 152 sec
+
+Version:
+Cisco IOS Software [Cupertino], Catalyst L3 Switch Software (CAT9K_IOSXE), Version 17.9.4
+
+Advertisement Version: 2
+
+Native VLAN: 1
+Duplex: full
+
+Mgmt address(es):
+    IPv4 Address: 10.0.0.1

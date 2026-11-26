@@ -1,0 +1,9 @@
+
+Flags: * - Adjacencies learnt on non active FHRP router
+       + - Adjacencies synced via CFSoE
+IP ARP Table for all contexts
+Total number of entries: 3
+Address         Age       MAC Address     Interface       Flags
+10.10.10.1      00:02:11  00a6.ca11.0010  Vlan10          
+10.10.10.21     00:00:41  0050.56b9.0a01  Vlan10          
+10.10.10.22     00:01:05  001b.21aa.0002  Vlan10          

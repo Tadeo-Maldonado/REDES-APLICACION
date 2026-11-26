@@ -14,7 +14,7 @@ import sqlite3
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
-from typing import Iterator, Optional
+from typing import Callable, Iterator, Optional
 
 from .models import PortRow, Vlan
 
@@ -101,6 +101,22 @@ def _now() -> str:
     return datetime.now().isoformat(timespec="seconds")
 
 
+def _m2_mac_list(c: sqlite3.Connection) -> None:
+    """v2: lista de MACs por puerto (fabricantes detrás de hubs)."""
+    cols = {r[1] for r in c.execute("PRAGMA table_info(port_rows)")}
+    if "mac_list" not in cols:
+        c.execute("ALTER TABLE port_rows ADD COLUMN mac_list TEXT")
+
+
+# Migraciones numeradas. REGLAS: solo se agregan al final, nunca se editan ni se borran, y cada
+# una debe ser idempotente (segura si la base ya tenía ese cambio).
+# v1 = esquema base (SCHEMA).
+MIGRATIONS: list[tuple[int, Callable[[sqlite3.Connection], None]]] = [
+    (2, _m2_mac_list),
+]
+SCHEMA_VERSION = max([1] + [v for v, _ in MIGRATIONS])
+
+
 class Storage:
     def __init__(self, path: Path | str = DEFAULT_DB):
         self.path = Path(path)
@@ -108,10 +124,27 @@ class Storage:
         with self.conn() as c:
             c.execute("PRAGMA journal_mode = WAL")   # lecturas y escrituras concurrentes
             c.executescript(SCHEMA)
-            # Migraciones de bases creadas con versiones anteriores
-            cols = {r[1] for r in c.execute("PRAGMA table_info(port_rows)")}
-            if "mac_list" not in cols:
-                c.execute("ALTER TABLE port_rows ADD COLUMN mac_list TEXT")
+            self._migrate(c)
+
+    @staticmethod
+    def _migrate(c: sqlite3.Connection) -> None:
+        c.execute("CREATE TABLE IF NOT EXISTS schema_version (version INTEGER NOT NULL)")
+        row = c.execute("SELECT MAX(version) FROM schema_version").fetchone()
+        current = row[0] or 1
+        if current > SCHEMA_VERSION:
+            raise RuntimeError(
+                f"La base de datos es de una versión más nueva de NetOrch (v{current}); "
+                f"esta app solo conoce hasta v{SCHEMA_VERSION}. Actualiza la app (git pull).")
+        for version, migrate in MIGRATIONS:
+            if version > current:
+                migrate(c)
+                c.execute("INSERT INTO schema_version(version) VALUES (?)", (version,))
+        if row[0] is None:
+            c.execute("INSERT INTO schema_version(version) VALUES (?)", (SCHEMA_VERSION,))
+
+    def schema_version(self) -> int:
+        with self.conn() as c:
+            return c.execute("SELECT MAX(version) FROM schema_version").fetchone()[0]
 
     @contextmanager
     def conn(self) -> Iterator[sqlite3.Connection]:

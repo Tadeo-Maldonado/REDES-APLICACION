@@ -32,9 +32,11 @@ def parse_cdp(text: str) -> list[Neighbor]:
         ip_section = re.search(r"(?:Entry|Interface|Management) address\(es\)\s*:(.*?)(?:\n\S|\Z)",
                                block, re.DOTALL | re.IGNORECASE)
         mgmt_ip = first_ip(ip_section.group(1)) if ip_section else first_ip(block)
+        # NX-OS anexa el número de serie: "SW-CORE(FOC2311X0AB)" -> "SW-CORE"
+        clean_name = re.sub(r"\([A-Za-z0-9]{6,}\)$", "", name.strip()).strip() or name.strip()
         neighbors.append(Neighbor(
             local_port=normalize_port(local.group(1)),
-            name=name.strip(),
+            name=clean_name,
             protocol="CDP",
             remote_port=normalize_port(remote.group(1)) if remote else None,
             platform=platform.group(1).strip() if platform else None,
@@ -47,7 +49,11 @@ def parse_cdp(text: str) -> list[Neighbor]:
 
 def parse_lldp(text: str) -> list[Neighbor]:
     neighbors = []
-    for block in split_blocks(text, r"^\s*Local (?:Intf|Port id)\s*:"):
+    # IOS: cada vecino empieza con "Local Intf:". NX-OS: empieza con "Chassis id:" y el
+    # puerto local viene después como "Local Port id:".
+    start = r"^\s*Chassis id\s*:" if re.search(r"^\s*Local Port id\s*:", text or "", re.M) \
+        else r"^\s*Local Intf\s*:"
+    for block in split_blocks(text, start):
         local = kv(block, "Local Intf", "Local Port id")
         name = kv(block, "System Name")
         chassis = kv(block, "Chassis id")

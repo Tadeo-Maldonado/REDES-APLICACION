@@ -1,0 +1,32 @@
+Capability codes:
+  (R) Router, (B) Bridge, (T) Telephone, (C) DOCSIS Cable Device
+  (W) WLAN Access Point, (P) Repeater, (S) Station, (O) Other
+Device ID            Local Intf      Hold-time  Capability  Port ID
+
+Chassis id: 00a6.ca11.0001
+Port id: Te1/1/2
+Local Port id: Eth1/49
+Port Description: UPLINK-N9K
+System Name: SW-CORE-MTY
+System Description: Cisco IOS Software [Cupertino], Catalyst L3 Switch Software (CAT9K_IOSXE), Version 17.9.4
+Time remaining: 101 seconds
+System Capabilities: B, R
+Enabled Capabilities: B, R
+Management Address: 10.0.0.1
+Management Address IPV6: not advertised
+Vlan ID: 1
+
+Chassis id: 0050.56b9.0a01
+Port id: vmnic0
+Local Port id: Eth1/1
+Port Description: port 0 on dvSwitch DSW-PROD
+System Name: esx01.lab.local
+System Description: VMware ESX Releasebuild-21424296
+Time remaining: 98 seconds
+System Capabilities: B
+Enabled Capabilities: S
+Management Address: 10.10.10.21
+Management Address IPV6: not advertised
+Vlan ID: not advertised
+
+Total entries displayed: 2

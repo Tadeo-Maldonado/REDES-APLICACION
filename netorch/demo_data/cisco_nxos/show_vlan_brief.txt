@@ -1,0 +1,6 @@
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Po10
+10   SERVIDORES                       active    Po10, Eth1/1, Eth1/2, Eth1/3
+20   BACKUP                           active    Po10

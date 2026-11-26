@@ -1,0 +1,19 @@
+# Configuración de seguridad de NetOrch (se aplica al correr `streamlit run app.py` en esta carpeta)
+
+[server]
+# Solo accesible desde este equipo. Nadie en la red puede abrir la app.
+address = "127.0.0.1"
+port = 8501
+# Protecciones de Streamlit (explícitas para que nadie las apague por error)
+enableXsrfProtection = true
+enableCORS = true
+maxUploadSize = 50
+
+[browser]
+# Sin telemetría ni consultas a internet
+gatherUsageStats = false
+serverAddress = "localhost"
+serverPort = 8501
+
+[client]
+toolbarMode = "minimal"

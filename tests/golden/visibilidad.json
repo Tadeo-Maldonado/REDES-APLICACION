@@ -1,0 +1,2051 @@
+{
+ "plataformas": {
+  "alcatel_aos": {
+   "faceplate": [
+    [
+     "1/1/1",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "1/1/2",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "1/1/3",
+     "Inactivo"
+    ],
+    [
+     "1/1/4",
+     "disabled"
+    ],
+    [
+     "1/1/5",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "1/1/8",
+     "Uplink No Administrado / Hub / Switch no compatible"
+    ],
+    [
+     "1/1/25",
+     "Switch"
+    ],
+    [
+     "1/1/26",
+     "Miembro de LAG / Port-channel"
+    ]
+   ],
+   "hostname": "OS6860-PISO2",
+   "raw_commands": [
+    [
+     "show lldp remote-system",
+     true
+    ],
+    [
+     "show mac-address-table",
+     false
+    ],
+    [
+     "show mac-learning",
+     true
+    ],
+    [
+     "show arp",
+     true
+    ],
+    [
+     "show interfaces status",
+     true
+    ],
+    [
+     "show interfaces alias",
+     true
+    ],
+    [
+     "show vlan",
+     true
+    ],
+    [
+     "show vlan members",
+     true
+    ],
+    [
+     "show ip interface",
+     true
+    ],
+    [
+     "show linkagg port",
+     true
+    ],
+    [
+     "show version",
+     false
+    ]
+   ],
+   "rows": [
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": null,
+     "mac": "00:50:56:d4:00:01",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "Access MAC",
+     "name": null,
+     "port": "1/1/1",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "VMware",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": null,
+     "mac": "00:50:56:d4:00:02",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "Access MAC",
+     "name": null,
+     "port": "1/1/2",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "VMware",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "1/1/3",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "1 (U)"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "1/1/4",
+     "remote_port": null,
+     "status": "disabled",
+     "vendor": "",
+     "vlan": "1 (U)"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "Servidor / Host (LLDP)",
+     "ip": "10.10.10.90",
+     "mac": "00:11:22:33:44:55",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "LLDP",
+     "name": "srv-backup01",
+     "port": "1/1/5",
+     "remote_port": "001122334455",
+     "status": "up",
+     "vendor": "CIMSYS",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Uplink No Administrado / Hub / Switch no compatible",
+     "device_type": "No administrado",
+     "ip": null,
+     "mac": null,
+     "mac_count": 3,
+     "mac_list": "3c:52:82:aa:00:01 3c:52:82:aa:00:02 3c:52:82:aa:00:03",
+     "method": "Conteo de MACs",
+     "name": "3 MACs aprendidas",
+     "port": "1/1/8",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "3 Hewlett-Packard",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "Switch",
+     "ip": "10.0.0.1",
+     "mac": "00:a6:ca:11:00:01",
+     "mac_count": 3,
+     "mac_list": "00:50:56:a1:00:01 00:a6:ca:11:00:01 00:a6:ca:11:00:10",
+     "method": "LLDP",
+     "name": "SW-CORE-MTY",
+     "port": "1/1/25",
+     "remote_port": "Gi1/0/48",
+     "status": "up",
+     "vendor": "Cisco",
+     "vlan": "N:1 T:10,20"
+    },
+    {
+     "category": "Miembro de LAG / Port-channel",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": "Miembro de 0/1",
+     "port": "1/1/26",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "",
+     "vlan": "N:1 T:10,20"
+    }
+   ],
+   "status": "ok",
+   "summary": {
+    "aps": 0,
+    "arp_en_tabla": 1,
+    "firewalls": 0,
+    "hosts": 3,
+    "macs_en_tabla": 9,
+    "phones": 0,
+    "puertos_activos": 6,
+    "puertos_inactivos": 2,
+    "puertos_total": 8,
+    "routers": 0,
+    "svis": 1,
+    "switches": 1,
+    "uplinks_no_admin": 1,
+    "vecinos_infra": 1,
+    "vlans": 3
+   },
+   "warnings": []
+  },
+  "aruba_aoscx": {
+   "faceplate": [
+    [
+     "1/1/1",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "1/1/2",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "1/1/3",
+     "Phone"
+    ],
+    [
+     "1/1/10",
+     "Inactivo"
+    ],
+    [
+     "1/1/11",
+     "disabled"
+    ],
+    [
+     "1/1/48",
+     "Activo sin MAC aprendida"
+    ],
+    [
+     "1/1/52",
+     "Switch"
+    ]
+   ],
+   "hostname": "SW-ACC-CX-P3",
+   "raw_commands": [
+    [
+     "show lldp neighbor-info detail",
+     true
+    ],
+    [
+     "show mac-address-table",
+     true
+    ],
+    [
+     "show arp all-vrfs",
+     true
+    ],
+    [
+     "show interface brief",
+     true
+    ],
+    [
+     "show vlan",
+     true
+    ],
+    [
+     "show running-config interface",
+     true
+    ],
+    [
+     "show ip interface brief all-vrfs",
+     true
+    ],
+    [
+     "show version",
+     false
+    ]
+   ],
+   "rows": [
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": null,
+     "mac": "00:50:56:b2:00:01",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "Access MAC",
+     "name": null,
+     "port": "1/1/1",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "VMware",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": null,
+     "mac": "00:50:56:b2:00:02",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "Access MAC",
+     "name": null,
+     "port": "1/1/2",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "VMware",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "Phone",
+     "ip": "10.10.20.16",
+     "mac": "00:25:6b:4a:20:01",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "LLDP",
+     "name": "SEP00256B4A2001",
+     "port": "1/1/3",
+     "remote_port": "00256B4A2001:P1",
+     "status": "up",
+     "vendor": "ATENIX E.E. s.r.l",
+     "vlan": "20 (U)"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "1/1/10",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "1/1/11",
+     "remote_port": null,
+     "status": "disabled",
+     "vendor": "",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Activo sin MAC aprendida",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "1/1/48",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "Switch",
+     "ip": "10.0.0.1",
+     "mac": "00:a6:ca:11:00:01",
+     "mac_count": 4,
+     "mac_list": "00:1b:a9:aa:bb:01 00:50:56:a1:00:01 00:a6:ca:11:00:01 00:a6:ca:11:00:10",
+     "method": "LLDP",
+     "name": "SW-CORE-MTY",
+     "port": "1/1/52",
+     "remote_port": "Gi1/0/46",
+     "status": "up",
+     "vendor": "Cisco",
+     "vlan": "N:1 T:10,20,30"
+    }
+   ],
+   "status": "ok",
+   "summary": {
+    "aps": 0,
+    "arp_en_tabla": 1,
+    "firewalls": 0,
+    "hosts": 2,
+    "macs_en_tabla": 7,
+    "phones": 1,
+    "puertos_activos": 5,
+    "puertos_inactivos": 2,
+    "puertos_total": 7,
+    "routers": 0,
+    "svis": 1,
+    "switches": 1,
+    "uplinks_no_admin": 0,
+    "vecinos_infra": 2,
+    "vlans": 4
+   },
+   "warnings": []
+  },
+  "aruba_aoss": {
+   "faceplate": [
+    [
+     "1",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "2",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "3",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "4",
+     "AP"
+    ],
+    [
+     "5",
+     "Inactivo"
+    ],
+    [
+     "6",
+     "disabled"
+    ],
+    [
+     "49",
+     "Switch"
+    ],
+    [
+     "50",
+     "Inactivo"
+    ]
+   ],
+   "hostname": "SW-ACC-ARUBA-P1",
+   "raw_commands": [
+    [
+     "show lldp info remote-device detail",
+     true
+    ],
+    [
+     "show mac-address",
+     true
+    ],
+    [
+     "show arp",
+     true
+    ],
+    [
+     "show interfaces brief",
+     true
+    ],
+    [
+     "show vlans",
+     true
+    ],
+    [
+     "show ip",
+     true
+    ],
+    [
+     "show trunks",
+     true
+    ],
+    [
+     "show vlans 1",
+     true
+    ],
+    [
+     "show vlans 10",
+     true
+    ],
+    [
+     "show vlans 20",
+     true
+    ],
+    [
+     "show vlans 30",
+     true
+    ],
+    [
+     "show version",
+     false
+    ]
+   ],
+   "rows": [
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": null,
+     "mac": "00:50:56:c3:00:01",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "Access MAC",
+     "name": null,
+     "port": "1",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "VMware",
+     "vlan": "10 (U) +T:20"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": null,
+     "mac": "00:50:56:c3:00:02",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "Access MAC",
+     "name": null,
+     "port": "2",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "VMware",
+     "vlan": "10 (U) +T:20"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": null,
+     "mac": "00:50:56:c3:00:03",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "Access MAC",
+     "name": null,
+     "port": "3",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "VMware",
+     "vlan": "10 (U) +T:20"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "AP",
+     "ip": "10.10.30.11",
+     "mac": "20:47:da:11:44:55",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "LLDP",
+     "name": "AP-PISO1-02",
+     "port": "4",
+     "remote_port": "20 47 da 11 44 55",
+     "status": "up",
+     "vendor": "Xiaomi",
+     "vlan": "30 (U)"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "5",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "1 (U)"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "6",
+     "remote_port": null,
+     "status": "disabled",
+     "vendor": "",
+     "vlan": "1 (U)"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "Switch",
+     "ip": "10.0.0.1",
+     "mac": "00:a6:ca:11:00:01",
+     "mac_count": 5,
+     "mac_list": "00:25:6b:4a:1f:20 00:50:a1:00:00:01 00:50:a1:00:00:02 00:a6:ca:11:00:01 00:a6:ca:11:00:10",
+     "method": "LLDP",
+     "name": "SW-CORE-MTY",
+     "port": "49",
+     "remote_port": "Gi1/0/47",
+     "status": "up",
+     "vendor": "Cisco",
+     "vlan": "N:1 T:10,20,30"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "50",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "1 (U)"
+    }
+   ],
+   "status": "ok",
+   "summary": {
+    "aps": 1,
+    "arp_en_tabla": 1,
+    "firewalls": 0,
+    "hosts": 3,
+    "macs_en_tabla": 9,
+    "phones": 0,
+    "puertos_activos": 5,
+    "puertos_inactivos": 3,
+    "puertos_total": 8,
+    "routers": 0,
+    "svis": 1,
+    "switches": 1,
+    "uplinks_no_admin": 0,
+    "vecinos_infra": 2,
+    "vlans": 4
+   },
+   "warnings": []
+  },
+  "cisco_ios": {
+   "faceplate": [
+    [
+     "Gi1/0/1",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "Gi1/0/2",
+     "Phone"
+    ],
+    [
+     "Gi1/0/3",
+     "AP"
+    ],
+    [
+     "Gi1/0/4",
+     "Uplink No Administrado / Hub / Switch no compatible"
+    ],
+    [
+     "Gi1/0/5",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "Gi1/0/6",
+     "Inactivo"
+    ],
+    [
+     "Gi1/0/7",
+     "disabled"
+    ],
+    [
+     "Gi1/0/8",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "Gi1/0/44",
+     "Router"
+    ],
+    [
+     "Gi1/0/45",
+     "Firewall"
+    ],
+    [
+     "Gi1/0/46",
+     "Switch"
+    ],
+    [
+     "Gi1/0/47",
+     "Switch"
+    ],
+    [
+     "Gi1/0/48",
+     "Switch"
+    ],
+    [
+     "Te1/1/1",
+     "Uplink No Administrado / Hub / Switch no compatible"
+    ],
+    [
+     "Te1/1/2",
+     "Inactivo"
+    ]
+   ],
+   "hostname": "SW-CORE-MTY",
+   "raw_commands": [
+    [
+     "show cdp neighbors detail",
+     true
+    ],
+    [
+     "show lldp neighbors detail",
+     true
+    ],
+    [
+     "show mac address-table",
+     true
+    ],
+    [
+     "show ip arp",
+     true
+    ],
+    [
+     "show interfaces status",
+     true
+    ],
+    [
+     "show interfaces trunk",
+     true
+    ],
+    [
+     "show vlan brief",
+     true
+    ],
+    [
+     "show ip interface brief",
+     true
+    ],
+    [
+     "show etherchannel summary",
+     true
+    ],
+    [
+     "show version",
+     false
+    ]
+   ],
+   "rows": [
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": "10.10.10.21",
+     "mac": "00:50:56:a1:00:01",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "Access MAC",
+     "name": null,
+     "port": "Gi1/0/1",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "VMware",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "Phone",
+     "ip": "10.10.20.15",
+     "mac": "00:25:6b:4a:1f:20",
+     "mac_count": 2,
+     "mac_list": "00:25:6b:4a:1f:20 00:50:56:a1:00:02",
+     "method": "CDP+LLDP",
+     "name": "SEP00256B4A1F20",
+     "port": "Gi1/0/2",
+     "remote_port": "Port 1",
+     "status": "up",
+     "vendor": "ATENIX E.E. s.r.l",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": "10.10.10.22",
+     "mac": "00:50:56:a1:00:02",
+     "mac_count": 2,
+     "mac_list": null,
+     "method": "Access MAC (detrás de IP Phone)",
+     "name": null,
+     "port": "Gi1/0/2",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "VMware",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "AP",
+     "ip": "10.10.30.10",
+     "mac": "20:47:da:11:22:33",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "LLDP",
+     "name": "AP-PISO1-01",
+     "port": "Gi1/0/3",
+     "remote_port": "2047.da11.2233",
+     "status": "up",
+     "vendor": "Xiaomi",
+     "vlan": "30 (U)"
+    },
+    {
+     "category": "Uplink No Administrado / Hub / Switch no compatible",
+     "device_type": "No administrado",
+     "ip": null,
+     "mac": null,
+     "mac_count": 5,
+     "mac_list": "bc:ad:28:00:00:01 bc:ad:28:00:00:02 bc:ad:28:00:00:03 bc:ad:28:00:00:04 bc:ad:28:00:00:05",
+     "method": "Conteo de MACs",
+     "name": "5 MACs aprendidas",
+     "port": "Gi1/0/4",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "5 Hikvision",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": null,
+     "mac": "00:50:56:a1:00:05",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "Access MAC",
+     "name": null,
+     "port": "Gi1/0/5",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "VMware",
+     "vlan": "40 (U)"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Gi1/0/6",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Gi1/0/7",
+     "remote_port": null,
+     "status": "disabled",
+     "vendor": "",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": "10.10.10.50",
+     "mac": "00:1b:a9:aa:bb:01",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "Access MAC",
+     "name": null,
+     "port": "Gi1/0/8",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "Brother",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "Router",
+     "ip": "10.0.44.1",
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": "CDP",
+     "name": "RTR-WAN-MTY.lab.local",
+     "port": "Gi1/0/44",
+     "remote_port": "Gi0/0/1",
+     "status": "up",
+     "vendor": "",
+     "vlan": "routed"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "Firewall",
+     "ip": "10.0.99.2",
+     "mac": "b4:0c:25:aa:00:01",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "LLDP",
+     "name": "FW-PALO-MTY",
+     "port": "Gi1/0/45",
+     "remote_port": "ethernet1/1",
+     "status": "up",
+     "vendor": "Palo Alto Networks",
+     "vlan": "99 (U)"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "Switch",
+     "ip": "10.0.0.12",
+     "mac": "90:20:c2:aa:00:01",
+     "mac_count": 4,
+     "mac_list": "00:25:6b:4a:20:01 00:50:56:b2:00:01 00:50:56:b2:00:02 90:20:c2:aa:00:01",
+     "method": "LLDP",
+     "name": "SW-ACC-CX-P3",
+     "port": "Gi1/0/46",
+     "remote_port": "1/1/52",
+     "status": "up",
+     "vendor": "HPE / Aruba",
+     "vlan": "N:1 T:10,20,30"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "Switch",
+     "ip": "10.0.0.11",
+     "mac": "9c:dc:71:aa:00:01",
+     "mac_count": 5,
+     "mac_list": "00:50:56:c3:00:01 00:50:56:c3:00:02 00:50:56:c3:00:03 20:47:da:11:44:55 9c:dc:71:aa:00:01",
+     "method": "LLDP",
+     "name": "SW-ACC-ARUBA-P1",
+     "port": "Gi1/0/47",
+     "remote_port": "49",
+     "status": "up",
+     "vendor": "HPE / Aruba",
+     "vlan": "N:1 T:10,20,30"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "Switch",
+     "ip": "10.0.0.13",
+     "mac": "2c:7b:a0:aa:00:01",
+     "mac_count": 3,
+     "mac_list": "00:50:56:d4:00:01 00:50:56:d4:00:02 2c:7b:a0:aa:00:01",
+     "method": "LLDP",
+     "name": "OS6860-PISO2",
+     "port": "Gi1/0/48",
+     "remote_port": "1/1/25",
+     "status": "up",
+     "vendor": "Intel",
+     "vlan": "N:1 T:10,20"
+    },
+    {
+     "category": "Uplink No Administrado / Hub / Switch no compatible",
+     "device_type": "No administrado",
+     "ip": null,
+     "mac": null,
+     "mac_count": 3,
+     "mac_list": "08:ed:ed:00:00:01 08:ed:ed:00:00:02 08:ed:ed:00:00:03",
+     "method": "Conteo de MACs",
+     "name": "3 MACs aprendidas",
+     "port": "Te1/1/1",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "3 Dahua",
+     "vlan": "N:1 T:50"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Te1/1/2",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "1 (U)"
+    }
+   ],
+   "status": "ok",
+   "summary": {
+    "aps": 1,
+    "arp_en_tabla": 28,
+    "firewalls": 1,
+    "hosts": 4,
+    "macs_en_tabla": 27,
+    "phones": 1,
+    "puertos_activos": 12,
+    "puertos_inactivos": 3,
+    "puertos_total": 15,
+    "routers": 1,
+    "svis": 5,
+    "switches": 3,
+    "uplinks_no_admin": 2,
+    "vecinos_infra": 7,
+    "vlans": 7
+   },
+   "warnings": []
+  },
+  "cisco_nxos": {
+   "faceplate": [
+    [
+     "Eth1/1",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "Eth1/2",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "Eth1/3",
+     "Inactivo"
+    ],
+    [
+     "Eth1/49",
+     "Switch"
+    ],
+    [
+     "Eth1/50",
+     "Miembro de LAG / Port-channel"
+    ]
+   ],
+   "hostname": "N9K-DC-01",
+   "raw_commands": [
+    [
+     "show cdp neighbors detail",
+     true
+    ],
+    [
+     "show lldp neighbors detail",
+     true
+    ],
+    [
+     "show mac address-table",
+     true
+    ],
+    [
+     "show ip arp vrf all",
+     true
+    ],
+    [
+     "show interface status",
+     true
+    ],
+    [
+     "show interface trunk",
+     true
+    ],
+    [
+     "show vlan brief",
+     true
+    ],
+    [
+     "show ip interface brief vrf all",
+     true
+    ],
+    [
+     "show port-channel summary",
+     true
+    ],
+    [
+     "show version",
+     false
+    ]
+   ],
+   "rows": [
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "Servidor / Host (LLDP)",
+     "ip": "10.10.10.21",
+     "mac": "00:50:56:b9:0a:01",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "LLDP",
+     "name": "esx01.lab.local",
+     "port": "Eth1/1",
+     "remote_port": "vmnic0",
+     "status": "up",
+     "vendor": "VMware",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": "10.10.10.22",
+     "mac": "00:1b:21:aa:00:02",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "Access MAC",
+     "name": null,
+     "port": "Eth1/2",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "Intel",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Eth1/3",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "Switch",
+     "ip": "10.0.0.1",
+     "mac": "00:a6:ca:11:00:01",
+     "mac_count": 3,
+     "mac_list": "00:50:56:a1:00:01 00:a6:ca:11:00:01 00:a6:ca:11:00:10",
+     "method": "CDP+LLDP",
+     "name": "SW-CORE-MTY",
+     "port": "Eth1/49",
+     "remote_port": "Te1/1/2",
+     "status": "up",
+     "vendor": "Cisco",
+     "vlan": "N:1 T:10,20"
+    },
+    {
+     "category": "Miembro de LAG / Port-channel",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": "Miembro de Po10",
+     "port": "Eth1/50",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "",
+     "vlan": "N:1 T:10,20"
+    }
+   ],
+   "status": "ok",
+   "summary": {
+    "aps": 0,
+    "arp_en_tabla": 3,
+    "firewalls": 0,
+    "hosts": 2,
+    "macs_en_tabla": 5,
+    "phones": 0,
+    "puertos_activos": 4,
+    "puertos_inactivos": 1,
+    "puertos_total": 5,
+    "routers": 0,
+    "svis": 1,
+    "switches": 1,
+    "uplinks_no_admin": 0,
+    "vecinos_infra": 1,
+    "vlans": 3
+   },
+   "warnings": []
+  },
+  "cisco_xe": {
+   "faceplate": [
+    [
+     "Gi1/0/1",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "Gi1/0/2",
+     "Phone"
+    ],
+    [
+     "Gi1/0/3",
+     "AP"
+    ],
+    [
+     "Gi1/0/4",
+     "Uplink No Administrado / Hub / Switch no compatible"
+    ],
+    [
+     "Gi1/0/5",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "Gi1/0/6",
+     "Inactivo"
+    ],
+    [
+     "Gi1/0/7",
+     "disabled"
+    ],
+    [
+     "Gi1/0/8",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "Gi1/0/44",
+     "Router"
+    ],
+    [
+     "Gi1/0/45",
+     "Firewall"
+    ],
+    [
+     "Gi1/0/46",
+     "Switch"
+    ],
+    [
+     "Gi1/0/47",
+     "Switch"
+    ],
+    [
+     "Gi1/0/48",
+     "Switch"
+    ],
+    [
+     "Te1/1/1",
+     "Uplink No Administrado / Hub / Switch no compatible"
+    ],
+    [
+     "Te1/1/2",
+     "Inactivo"
+    ]
+   ],
+   "hostname": "SW-CORE-MTY",
+   "raw_commands": [
+    [
+     "show cdp neighbors detail",
+     true
+    ],
+    [
+     "show lldp neighbors detail",
+     true
+    ],
+    [
+     "show mac address-table",
+     true
+    ],
+    [
+     "show ip arp",
+     true
+    ],
+    [
+     "show interfaces status",
+     true
+    ],
+    [
+     "show interfaces trunk",
+     true
+    ],
+    [
+     "show vlan brief",
+     true
+    ],
+    [
+     "show ip interface brief",
+     true
+    ],
+    [
+     "show etherchannel summary",
+     true
+    ],
+    [
+     "show version",
+     false
+    ]
+   ],
+   "rows": [
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": "10.10.10.21",
+     "mac": "00:50:56:a1:00:01",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "Access MAC",
+     "name": null,
+     "port": "Gi1/0/1",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "VMware",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "Phone",
+     "ip": "10.10.20.15",
+     "mac": "00:25:6b:4a:1f:20",
+     "mac_count": 2,
+     "mac_list": "00:25:6b:4a:1f:20 00:50:56:a1:00:02",
+     "method": "CDP+LLDP",
+     "name": "SEP00256B4A1F20",
+     "port": "Gi1/0/2",
+     "remote_port": "Port 1",
+     "status": "up",
+     "vendor": "ATENIX E.E. s.r.l",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": "10.10.10.22",
+     "mac": "00:50:56:a1:00:02",
+     "mac_count": 2,
+     "mac_list": null,
+     "method": "Access MAC (detrás de IP Phone)",
+     "name": null,
+     "port": "Gi1/0/2",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "VMware",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "AP",
+     "ip": "10.10.30.10",
+     "mac": "20:47:da:11:22:33",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "LLDP",
+     "name": "AP-PISO1-01",
+     "port": "Gi1/0/3",
+     "remote_port": "2047.da11.2233",
+     "status": "up",
+     "vendor": "Xiaomi",
+     "vlan": "30 (U)"
+    },
+    {
+     "category": "Uplink No Administrado / Hub / Switch no compatible",
+     "device_type": "No administrado",
+     "ip": null,
+     "mac": null,
+     "mac_count": 5,
+     "mac_list": "bc:ad:28:00:00:01 bc:ad:28:00:00:02 bc:ad:28:00:00:03 bc:ad:28:00:00:04 bc:ad:28:00:00:05",
+     "method": "Conteo de MACs",
+     "name": "5 MACs aprendidas",
+     "port": "Gi1/0/4",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "5 Hikvision",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": null,
+     "mac": "00:50:56:a1:00:05",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "Access MAC",
+     "name": null,
+     "port": "Gi1/0/5",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "VMware",
+     "vlan": "40 (U)"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Gi1/0/6",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Gi1/0/7",
+     "remote_port": null,
+     "status": "disabled",
+     "vendor": "",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": "10.10.10.50",
+     "mac": "00:1b:a9:aa:bb:01",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "Access MAC",
+     "name": null,
+     "port": "Gi1/0/8",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "Brother",
+     "vlan": "10 (U)"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "Router",
+     "ip": "10.0.44.1",
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": "CDP",
+     "name": "RTR-WAN-MTY.lab.local",
+     "port": "Gi1/0/44",
+     "remote_port": "Gi0/0/1",
+     "status": "up",
+     "vendor": "",
+     "vlan": "routed"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "Firewall",
+     "ip": "10.0.99.2",
+     "mac": "b4:0c:25:aa:00:01",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "LLDP",
+     "name": "FW-PALO-MTY",
+     "port": "Gi1/0/45",
+     "remote_port": "ethernet1/1",
+     "status": "up",
+     "vendor": "Palo Alto Networks",
+     "vlan": "99 (U)"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "Switch",
+     "ip": "10.0.0.12",
+     "mac": "90:20:c2:aa:00:01",
+     "mac_count": 4,
+     "mac_list": "00:25:6b:4a:20:01 00:50:56:b2:00:01 00:50:56:b2:00:02 90:20:c2:aa:00:01",
+     "method": "LLDP",
+     "name": "SW-ACC-CX-P3",
+     "port": "Gi1/0/46",
+     "remote_port": "1/1/52",
+     "status": "up",
+     "vendor": "HPE / Aruba",
+     "vlan": "N:1 T:10,20,30"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "Switch",
+     "ip": "10.0.0.11",
+     "mac": "9c:dc:71:aa:00:01",
+     "mac_count": 5,
+     "mac_list": "00:50:56:c3:00:01 00:50:56:c3:00:02 00:50:56:c3:00:03 20:47:da:11:44:55 9c:dc:71:aa:00:01",
+     "method": "LLDP",
+     "name": "SW-ACC-ARUBA-P1",
+     "port": "Gi1/0/47",
+     "remote_port": "49",
+     "status": "up",
+     "vendor": "HPE / Aruba",
+     "vlan": "N:1 T:10,20,30"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "Switch",
+     "ip": "10.0.0.13",
+     "mac": "2c:7b:a0:aa:00:01",
+     "mac_count": 3,
+     "mac_list": "00:50:56:d4:00:01 00:50:56:d4:00:02 2c:7b:a0:aa:00:01",
+     "method": "LLDP",
+     "name": "OS6860-PISO2",
+     "port": "Gi1/0/48",
+     "remote_port": "1/1/25",
+     "status": "up",
+     "vendor": "Intel",
+     "vlan": "N:1 T:10,20"
+    },
+    {
+     "category": "Uplink No Administrado / Hub / Switch no compatible",
+     "device_type": "No administrado",
+     "ip": null,
+     "mac": null,
+     "mac_count": 3,
+     "mac_list": "08:ed:ed:00:00:01 08:ed:ed:00:00:02 08:ed:ed:00:00:03",
+     "method": "Conteo de MACs",
+     "name": "3 MACs aprendidas",
+     "port": "Te1/1/1",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "3 Dahua",
+     "vlan": "N:1 T:50"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Te1/1/2",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "1 (U)"
+    }
+   ],
+   "status": "ok",
+   "summary": {
+    "aps": 1,
+    "arp_en_tabla": 28,
+    "firewalls": 1,
+    "hosts": 4,
+    "macs_en_tabla": 27,
+    "phones": 1,
+    "puertos_activos": 12,
+    "puertos_inactivos": 3,
+    "puertos_total": 15,
+    "routers": 1,
+    "svis": 5,
+    "switches": 3,
+    "uplinks_no_admin": 2,
+    "vecinos_infra": 7,
+    "vlans": 7
+   },
+   "warnings": []
+  }
+ },
+ "proyecto": {
+  "archivos_exportados": [
+   "hallazgos.csv",
+   "mapeo.csv",
+   "raw_logs",
+   "raw_logs",
+   "raw_logs",
+   "raw_logs",
+   "reporte.html",
+   "reporte.xlsx",
+   "topologia.html",
+   "topologia_infraestructura.html"
+  ],
+  "findings": [
+   [
+    "Alta",
+    "Equipos no administrados",
+    "1 puerto(s) de acceso con varias MACs y sin CDP/LLDP",
+    "OS6860-PISO2",
+    "1/1/8 (3 MACs: 3 Hewlett-Packard)"
+   ],
+   [
+    "Alta",
+    "Equipos no administrados",
+    "1 puerto(s) de acceso con varias MACs y sin CDP/LLDP",
+    "SW-CORE-MTY",
+    "Gi1/0/4 (5 MACs: 5 Hikvision)"
+   ],
+   [
+    "Alta",
+    "Equipos no administrados",
+    "1 trunk(s) con tráfico pero sin vecino CDP/LLDP",
+    "SW-CORE-MTY",
+    "Te1/1/1 (3 MACs: 3 Dahua)"
+   ],
+   [
+    "Media",
+    "Visibilidad",
+    "1 host(s) sin IP resuelta",
+    "SW-CORE-MTY",
+    "Gi1/0/5"
+   ],
+   [
+    "Baja",
+    "Puertos",
+    "1 puerto(s) activo(s) sin MAC aprendida",
+    "SW-ACC-CX-P3",
+    "1/1/48"
+   ],
+   [
+    "Info",
+    "Cobertura",
+    "2 equipo(s) de infraestructura sin recolectar",
+    "",
+    ""
+   ],
+   [
+    "Info",
+    "Inventario",
+    "Hosts por fabricante (12 hosts)",
+    "",
+    ""
+   ],
+   [
+    "Info",
+    "Inventario",
+    "Equipos conectados directamente (4 switches)",
+    "",
+    ""
+   ],
+   [
+    "Info",
+    "Puertos",
+    "Puertos apagados administrativamente en 4 switches",
+    "",
+    ""
+   ]
+  ],
+  "ips_cruzadas": [
+   [
+    "1",
+    "10.10.10.71"
+   ],
+   [
+    "1/1/1",
+    "10.10.10.61"
+   ],
+   [
+    "1/1/1",
+    "10.10.10.81"
+   ],
+   [
+    "1/1/2",
+    "10.10.10.62"
+   ],
+   [
+    "1/1/2",
+    "10.10.10.82"
+   ],
+   [
+    "2",
+    "10.10.10.72"
+   ],
+   [
+    "3",
+    "10.10.10.73"
+   ]
+  ],
+  "layout_completo": true,
+  "reporte_metricas": {
+   "Fallidos": 0,
+   "Hallazgos altos": 3,
+   "Hallazgos medios": 1,
+   "Hosts": 12,
+   "Hosts con IP": 11,
+   "No administrados": 3,
+   "Puertos activos": "28/38",
+   "Switches recolectados": 4,
+   "Vecinos de infraestructura": 12
+  },
+  "summary": {
+   "ejecuciones": 4,
+   "ejecuciones_ok": 4,
+   "enlaces_infra": 9,
+   "hosts_unicos": 12,
+   "puertos_activos": 28,
+   "puertos_inactivos": 10,
+   "puertos_total": 38,
+   "svis": 8,
+   "switches_escaneados": 4,
+   "uplinks_no_admin": 3,
+   "vlans_unicas": 7
+  },
+  "topologia_enlaces": [
+   [
+    [
+     "host:00:11:22:33:44:55",
+     "sw:os6860-piso2"
+    ],
+    [
+     "1/1/5"
+    ],
+    "leaf"
+   ],
+   [
+    [
+     "host:00:1b:a9:aa:bb:01",
+     "sw:sw-core-mty"
+    ],
+    [
+     "Gi1/0/8"
+    ],
+    "leaf"
+   ],
+   [
+    [
+     "host:00:50:56:a1:00:01",
+     "sw:sw-core-mty"
+    ],
+    [
+     "Gi1/0/1"
+    ],
+    "leaf"
+   ],
+   [
+    [
+     "host:00:50:56:a1:00:02",
+     "sw:sw-core-mty"
+    ],
+    [
+     "Gi1/0/2"
+    ],
+    "leaf"
+   ],
+   [
+    [
+     "host:00:50:56:a1:00:05",
+     "sw:sw-core-mty"
+    ],
+    [
+     "Gi1/0/5"
+    ],
+    "leaf"
+   ],
+   [
+    [
+     "host:00:50:56:b2:00:01",
+     "sw:sw-acc-cx-p3"
+    ],
+    [
+     "1/1/1"
+    ],
+    "leaf"
+   ],
+   [
+    [
+     "host:00:50:56:b2:00:02",
+     "sw:sw-acc-cx-p3"
+    ],
+    [
+     "1/1/2"
+    ],
+    "leaf"
+   ],
+   [
+    [
+     "host:00:50:56:c3:00:01",
+     "sw:sw-acc-aruba-p1"
+    ],
+    [
+     "1"
+    ],
+    "leaf"
+   ],
+   [
+    [
+     "host:00:50:56:c3:00:02",
+     "sw:sw-acc-aruba-p1"
+    ],
+    [
+     "2"
+    ],
+    "leaf"
+   ],
+   [
+    [
+     "host:00:50:56:c3:00:03",
+     "sw:sw-acc-aruba-p1"
+    ],
+    [
+     "3"
+    ],
+    "leaf"
+   ],
+   [
+    [
+     "host:00:50:56:d4:00:01",
+     "sw:os6860-piso2"
+    ],
+    [
+     "1/1/1"
+    ],
+    "leaf"
+   ],
+   [
+    [
+     "host:00:50:56:d4:00:02",
+     "sw:os6860-piso2"
+    ],
+    [
+     "1/1/2"
+    ],
+    "leaf"
+   ],
+   [
+    [
+     "nb:ap-piso1-01",
+     "sw:sw-core-mty"
+    ],
+    [
+     "Gi1/0/3 ↔ 2047.da11.2233"
+    ],
+    "leaf"
+   ],
+   [
+    [
+     "nb:ap-piso1-02",
+     "sw:sw-acc-aruba-p1"
+    ],
+    [
+     "4 ↔ 20 47 da 11 44 55"
+    ],
+    "leaf"
+   ],
+   [
+    [
+     "nb:fw-palo-mty",
+     "sw:sw-core-mty"
+    ],
+    [
+     "ethernet1/1 ↔ Gi1/0/45"
+    ],
+    "backbone"
+   ],
+   [
+    [
+     "nb:rtr-wan-mty",
+     "sw:sw-core-mty"
+    ],
+    [
+     "Gi0/0/1 ↔ Gi1/0/44"
+    ],
+    "backbone"
+   ],
+   [
+    [
+     "nb:sep00256b4a1f20",
+     "sw:sw-core-mty"
+    ],
+    [
+     "Gi1/0/2 ↔ Port 1"
+    ],
+    "leaf"
+   ],
+   [
+    [
+     "nb:sep00256b4a2001",
+     "sw:sw-acc-cx-p3"
+    ],
+    [
+     "1/1/3 ↔ 00256B4A2001:P1"
+    ],
+    "leaf"
+   ],
+   [
+    [
+     "sw:os6860-piso2",
+     "sw:sw-core-mty"
+    ],
+    [
+     "1/1/25 ↔ Gi1/0/48"
+    ],
+    "backbone"
+   ],
+   [
+    [
+     "sw:os6860-piso2",
+     "unm:sw:os6860-piso2:1/1/8"
+    ],
+    [
+     "1/1/8"
+    ],
+    "unmanaged"
+   ],
+   [
+    [
+     "sw:sw-acc-aruba-p1",
+     "sw:sw-core-mty"
+    ],
+    [
+     "49 ↔ Gi1/0/47"
+    ],
+    "backbone"
+   ],
+   [
+    [
+     "sw:sw-acc-cx-p3",
+     "sw:sw-core-mty"
+    ],
+    [
+     "1/1/52 ↔ Gi1/0/46"
+    ],
+    "backbone"
+   ],
+   [
+    [
+     "sw:sw-core-mty",
+     "unm:sw:sw-core-mty:Gi1/0/4"
+    ],
+    [
+     "Gi1/0/4"
+    ],
+    "unmanaged"
+   ],
+   [
+    [
+     "sw:sw-core-mty",
+     "unm:sw:sw-core-mty:Te1/1/1"
+    ],
+    [
+     "Te1/1/1"
+    ],
+    "unmanaged"
+   ]
+  ],
+  "topologia_nodos": [
+   [
+    "host:00:11:22:33:44:55",
+    "Servidor / Host (LLDP)",
+    "srv-backup01"
+   ],
+   [
+    "host:00:1b:a9:aa:bb:01",
+    "PC / Host",
+    "10.10.10.50"
+   ],
+   [
+    "host:00:50:56:a1:00:01",
+    "PC / Host",
+    "10.10.10.21"
+   ],
+   [
+    "host:00:50:56:a1:00:02",
+    "PC / Host",
+    "10.10.10.22"
+   ],
+   [
+    "host:00:50:56:a1:00:05",
+    "PC / Host",
+    "00:50:56:a1:00:05"
+   ],
+   [
+    "host:00:50:56:b2:00:01",
+    "PC / Host",
+    "10.10.10.61"
+   ],
+   [
+    "host:00:50:56:b2:00:02",
+    "PC / Host",
+    "10.10.10.62"
+   ],
+   [
+    "host:00:50:56:c3:00:01",
+    "PC / Host",
+    "10.10.10.71"
+   ],
+   [
+    "host:00:50:56:c3:00:02",
+    "PC / Host",
+    "10.10.10.72"
+   ],
+   [
+    "host:00:50:56:c3:00:03",
+    "PC / Host",
+    "10.10.10.73"
+   ],
+   [
+    "host:00:50:56:d4:00:01",
+    "PC / Host",
+    "10.10.10.81"
+   ],
+   [
+    "host:00:50:56:d4:00:02",
+    "PC / Host",
+    "10.10.10.82"
+   ],
+   [
+    "nb:ap-piso1-01",
+    "AP",
+    "AP-PISO1-01"
+   ],
+   [
+    "nb:ap-piso1-02",
+    "AP",
+    "AP-PISO1-02"
+   ],
+   [
+    "nb:fw-palo-mty",
+    "Firewall",
+    "FW-PALO-MTY"
+   ],
+   [
+    "nb:rtr-wan-mty",
+    "Router",
+    "RTR-WAN-MTY"
+   ],
+   [
+    "nb:sep00256b4a1f20",
+    "Phone",
+    "SEP00256B4A1F20"
+   ],
+   [
+    "nb:sep00256b4a2001",
+    "Phone",
+    "SEP00256B4A2001"
+   ],
+   [
+    "sw:os6860-piso2",
+    "Escaneado",
+    "OS6860-PISO2"
+   ],
+   [
+    "sw:sw-acc-aruba-p1",
+    "Escaneado",
+    "SW-ACC-ARUBA-P1"
+   ],
+   [
+    "sw:sw-acc-cx-p3",
+    "Escaneado",
+    "SW-ACC-CX-P3"
+   ],
+   [
+    "sw:sw-core-mty",
+    "Escaneado",
+    "SW-CORE-MTY"
+   ],
+   [
+    "unm:sw:os6860-piso2:1/1/8",
+    "No administrado",
+    "No administrado"
+   ],
+   [
+    "unm:sw:sw-core-mty:Gi1/0/4",
+    "No administrado",
+    "No administrado"
+   ],
+   [
+    "unm:sw:sw-core-mty:Te1/1/1",
+    "No administrado",
+    "No administrado"
+   ]
+  ]
+ }
+}
