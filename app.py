@@ -283,18 +283,22 @@ tab_run, tab_over, tab_rep, tab_res, tab_proj, tab_cmp, tab_hist = st.tabs(
 # ======================================================= Nueva ejecución =====
 CHOICES = platform_choices()
 LABEL_TO_KEY = {v: k for k, v in CHOICES.items()}
-A_FULL, A_PASS, A_NONE = "Usuario y contraseña", "Solo contraseña", "Sin credenciales"
-ACCESS_MODES = [A_FULL, A_PASS, A_NONE]
+A_FULL, A_USER, A_PASS, A_NONE = ("Usuario y contraseña", "Solo usuario (sin contraseña)",
+                                  "Solo contraseña", "Sin credenciales")
+ACCESS_MODES = [A_FULL, A_USER, A_PASS, A_NONE]
 COLS = ["Nombre", "IP", "Vendor / OS", "Puerto SSH", "Acceso", "Usuario (opcional)"]
 
 
 def access_from_text(value) -> str:
-    """CSV/tabla -> modo de acceso. Acepta 'solo contraseña', 'sin credenciales', 'ninguno'..."""
+    """CSV/tabla -> modo de acceso. Acepta 'solo usuario', 'solo contraseña', 'sin credenciales'..."""
     t = clean_str(value).lower() if not isinstance(value, bool) else ""
     if t in (m.lower() for m in ACCESS_MODES):
         return next(m for m in ACCESS_MODES if m.lower() == t)
     if any(k in t for k in ("sin cred", "ninguno", "none", "nada", "abierto", "sin auth")):
         return A_NONE
+    if any(k in t for k in ("solo usuario", "solo user", "sin contraseña", "sin pass", "sin password",
+                            "usuario sin", "user only", "only user", "username only")):
+        return A_USER
     if any(k in t for k in ("solo", "password", "contraseña", "pass")):
         return A_PASS
     return A_FULL
@@ -362,7 +366,8 @@ with tab_run:
                        "SW1,10.0.0.1,Catalyst 9300,22,,usuario y contraseña\n"
                        "SW2,10.0.0.2,Catalyst 2960,22,,solo contraseña\n"
                        "SW3,10.0.0.3,Aruba 2530,22,,sin credenciales\n"
-                       "SW4,10.0.0.13,OS6860,22,,\n",
+                       "SW4,10.0.0.4,GWN7803P,22,admin,solo usuario\n"
+                       "SW5,10.0.0.13,OS6860,22,,\n",
                        file_name="inventario_switches.csv", width="stretch")
     csv_file = c3.file_uploader("Importar inventario CSV (sin contraseñas)", type=["csv"],
                                 label_visibility="collapsed")
@@ -408,7 +413,8 @@ with tab_run:
                 help="Solo si este switch usa un usuario distinto al común"),
             "Acceso": st.column_config.SelectboxColumn(
                 options=ACCESS_MODES, default=A_FULL, required=True,
-                help="Cómo entra el switch: usuario y contraseña, solo contraseña, o sin "
+                help="Cómo entra el switch: usuario y contraseña, solo usuario (admin + Enter), "
+                     "solo contraseña, o sin "
                      "credenciales (no pide nada)"),
         })
     rows_in = []
@@ -434,9 +440,11 @@ with tab_run:
             help="Aplica un tipo de acceso a todos los switches, o respeta lo que diga cada fila.")
         common["access"] = None if override.startswith("Según") else override
         modes = {common["access"] or r["Acceso"] for r in rows_in} or {A_FULL}
-        need_user, need_pass = A_FULL in modes, bool(modes & {A_FULL, A_PASS})
+        need_user, need_pass = bool(modes & {A_FULL, A_USER}), bool(modes & {A_FULL, A_PASS})
         if modes == {A_NONE}:
             st.info("Sin credenciales: la app se conecta por SSH sin usuario ni contraseña.")
+        elif modes == {A_USER}:
+            st.info("Solo usuario: la app entra con el usuario (p. ej. admin) y contraseña vacía.")
         c4, c5, c6 = st.columns(3)
         common["user"] = c4.text_input("Usuario", disabled=not need_user,
                                        placeholder="" if need_user else "(no se usa)")
@@ -456,9 +464,9 @@ with tab_run:
             per_switch[i] = {
                 "access": access,
                 "user": c6.text_input("Usuario", value=r["Usuario (opcional)"], key=f"u_{uid}",
-                                      disabled=access != A_FULL),
+                                      disabled=access not in (A_FULL, A_USER)),
                 "password": c7.text_input("Contraseña", type="password", key=f"p_{uid}",
-                                          disabled=access == A_NONE),
+                                          disabled=access in (A_NONE, A_USER)),
                 "secret": c8.text_input("Enable", type="password", key=f"e_{uid}"),
             }
     with st.expander("🔑 Llave SSH privada (opcional, aplica a todos)"):
@@ -534,7 +542,7 @@ with tab_run:
                 access = creds.get("access", A_FULL)
                 user = creds.get("user", "")
             no_user = access in (A_PASS, A_NONE)
-            no_password = access == A_NONE
+            no_password = access in (A_NONE, A_USER)
             user = "" if no_user else user.strip()
             password = "" if no_password else creds.get("password", "")
             if not plat:
@@ -546,12 +554,12 @@ with tab_run:
                     errors.append(f"{label}: la IP «{ip}» no es válida.")
                 if ip in seen:
                     errors.append(f"{label}: la IP {ip} está repetida.")
-                if access == A_FULL and not user:
+                if access in (A_FULL, A_USER) and not user:
                     errors.append(f"{label}: falta el usuario SSH (o cambia el acceso a "
                                   "«Solo contraseña» / «Sin credenciales»).")
-                if access != A_NONE and not password and not key_upload:
+                if access in (A_FULL, A_PASS) and not password and not key_upload:
                     errors.append(f"{label}: falta contraseña (o una llave SSH, o acceso "
-                                  "«Sin credenciales»).")
+                                  "«Solo usuario» / «Sin credenciales»).")
             seen.add(ip)
             targets.append(Target(host=ip or f"demo-{i + 1}", platform=plat or "cisco_xe",
                                   username=user, password=password,

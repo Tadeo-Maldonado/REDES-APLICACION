@@ -13,19 +13,35 @@ PROMPT = b"SW-ABIERTO#"
 
 
 class FakeSwitch(paramiko.ServerInterface):
-    """allow: 'none' (no pide nada), 'empty' (contraseña vacía), 'password:<clave>'."""
+    """allow: 'none' (no pide nada), 'empty' (contraseña vacía), 'password:<clave>',
+    'user:<usuario>' (ese usuario con contraseña vacía), 'none:<usuario>' (auth none solo
+    para ese usuario), 'kbd:<usuario>' (keyboard-interactive con respuesta vacía)."""
 
     def __init__(self, allow: str):
         self.allow = allow
 
     def get_allowed_auths(self, username):
-        return "none,password" if self.allow == "none" else "password"
+        if self.allow.startswith("kbd:"):
+            return "keyboard-interactive"
+        return "none,password" if self.allow.split(":")[0] == "none" else "password"
 
     def check_auth_none(self, username):
-        return paramiko.AUTH_SUCCESSFUL if self.allow == "none" else paramiko.AUTH_FAILED
+        if self.allow == "none" or self.allow == f"none:{username}":
+            return paramiko.AUTH_SUCCESSFUL
+        return paramiko.AUTH_FAILED
+
+    def check_auth_interactive(self, username, submethods):
+        if self.allow == f"kbd:{username}":
+            return paramiko.server.InteractiveQuery("", "", ("Password: ", False))
+        return paramiko.AUTH_FAILED
+
+    def check_auth_interactive_response(self, responses):
+        return paramiko.AUTH_SUCCESSFUL if list(responses) == [""] else paramiko.AUTH_FAILED
 
     def check_auth_password(self, username, password):
         if self.allow == "empty" and password == "":
+            return paramiko.AUTH_SUCCESSFUL
+        if self.allow == f"user:{username}" and password == "":
             return paramiko.AUTH_SUCCESSFUL
         if self.allow.startswith("password:") and password == self.allow.split(":", 1)[1]:
             return paramiko.AUTH_SUCCESSFUL
@@ -91,6 +107,31 @@ def test_no_credentials_connects(allow):
         assert s.hostname() == "SW-ABIERTO"
         assert "Catalyst" in s.send("show version")
         s.close()
+    finally:
+        srv.close()
+
+
+@pytest.mark.parametrize("allow", ["user:admin", "none:admin", "kbd:admin"])
+def test_user_only_connects(allow):
+    """«Solo usuario»: admin + Enter (sin contraseña). El usuario debe llegar al switch."""
+    srv = _serve(allow)
+    try:
+        s = NetmikoSession(Target(host="127.0.0.1", port=srv.getsockname()[1],
+                                  platform="cisco_ios", username="admin", no_password=True,
+                                  timeout=10))
+        assert s.hostname() == "SW-ABIERTO"
+        s.close()
+    finally:
+        srv.close()
+
+
+def test_user_only_with_wrong_user_fails():
+    srv = _serve("user:admin")
+    try:
+        with pytest.raises(Exception):
+            NetmikoSession(Target(host="127.0.0.1", port=srv.getsockname()[1],
+                                  platform="cisco_ios", username="otro", no_password=True,
+                                  timeout=8))
     finally:
         srv.close()
 

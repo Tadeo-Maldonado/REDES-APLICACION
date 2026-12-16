@@ -34,7 +34,7 @@ usando salidas de ejemplo, para explorar todas las vistas. También puedes marca
 | Sección | Contenido |
 |---|---|
 | **Proyectos** (barra lateral) | Crear, alternar y borrar proyectos. Cada proyecto acumula sus ejecuciones de forma aislada. |
-| **🚀 Nueva ejecución** | Tabla de **varios switches** (columna **«Acceso»**: usuario y contraseña, solo contraseña o sin credenciales) (nombre, IP, vendor/OS, puerto, usuario opcional) que se ejecutan **en paralelo**, con progreso por equipo. Credenciales **comunes o distintas por switch**, enable, llave privada opcional y **Custom CLI** (se ejecuta en todos). Importa el inventario desde CSV (sin contraseñas). Si un switch falla, los demás siguen. |
+| **🚀 Nueva ejecución** | Tabla de **varios switches** (columna **«Acceso»**: usuario y contraseña, solo usuario, solo contraseña o sin credenciales) (nombre, IP, vendor/OS, puerto, usuario opcional) que se ejecutan **en paralelo**, con progreso por equipo. Credenciales **comunes o distintas por switch**, enable, llave privada opcional y **Custom CLI** (se ejecuta en todos). Importa el inventario desde CSV (sin contraseñas). Si un switch falla, los demás siguen. |
 | **🧭 Vista general** | **Todos los switches en una sola página**: métricas del proyecto, **buscador global** (MAC en cualquier formato, IP, nombre, puerto o VLAN en todos los switches), y una tarjeta por switch con métricas, alertas, **frente del switch** (un cuadro por puerto coloreado por lo que tiene conectado; pasa el cursor para ver el detalle), a qué está conectado y su tabla desplegable. Se puede ordenar por nombre, alertas o hosts y elegir 1–3 columnas. |
 | **📑 Reporte** | Aparece solo al terminar cada ejecución y en su propia pestaña (proyecto completo, última tanda o una ejecución): métricas, **hallazgos con severidad y recomendación**, **diagrama de red** y **exportación**. |
 | **📋 Resultados por switch** | Las 4 capas: **Resumen ejecutivo** (switch + acumulado del proyecto), **Tabla consolidada de mapeo**, **Topología** interactiva y **Raw logs** (auditoría, descargables). Además VLANs/SVIs. |
@@ -191,10 +191,11 @@ Columna **«Acceso»** en la tabla (o un tipo para todos en «Credenciales»):
 | Acceso | Qué hace |
 |---|---|
 | Usuario y contraseña | Lo normal. |
+| Solo usuario (sin contraseña) | Para equipos que entran con un usuario y Enter (p. ej. `admin` sin clave, de fábrica en Grandstream y HP/Aruba): envía el usuario con auth *none*, luego contraseña vacía y, si el equipo la pide por *keyboard-interactive*, responde vacío. |
 | Solo contraseña | Se conecta con usuario vacío y la contraseña; si el servidor SSH rechaza el usuario vacío, reintenta una vez con un usuario genérico (que estos equipos ignoran). |
 | Sin credenciales | Para equipos que no piden nada: intenta la autenticación SSH *none* y, si no la permite, contraseña vacía. |
 
-En el CSV: columna `acceso` con `usuario y contraseña`, `solo contraseña` o `sin credenciales`.
+En el CSV: columna `acceso` con `usuario y contraseña`, `solo usuario`, `solo contraseña` o `sin credenciales` (con `solo usuario`, pon el usuario en la columna `usuario`).
 Estos tres modos se prueban contra un servidor SSH real en `tests/test_ssh_auth.py`.
 
 ## Conectividad: IP de origen y diagnóstico (VPN)

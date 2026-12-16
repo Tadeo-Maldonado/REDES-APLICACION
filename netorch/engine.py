@@ -36,7 +36,7 @@ class Target:
     timeout: int = 20
     name: Optional[str] = None    # nombre que le da el usuario (SW1, Core MTY...)
     no_user: bool = False         # el equipo pide solo contraseña (sin usuario)
-    no_password: bool = False     # el equipo no pide nada (sin usuario ni contraseña)
+    no_password: bool = False     # el equipo no pide contraseña (con o sin usuario, p. ej. admin+Enter)
     source_ip: str = ""           # IP local de salida (tarjeta/VPN); "" = automática
 
     @property
@@ -107,7 +107,9 @@ class NetmikoSession:
                           passphrase=target.key_passphrase or None)
         self.warnings: list[str] = []
         if target.no_password and not target.key_file:
-            params.update(username="", password="")
+            # Sin contraseña: «Solo usuario» conserva el usuario (admin + Enter);
+            # «Sin credenciales» va con usuario y contraseña vacíos.
+            params.update(username=params["username"] if not target.no_user else "", password="")
         self.target = target
         try:
             self.conn = self._connect(ConnectHandler, params, target.no_password, target)
