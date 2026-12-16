@@ -3,9 +3,10 @@ from __future__ import annotations
 
 from ..commands import PLATFORMS
 from ..models import ParsedData
-from . import alcatel, aruba, cisco
+from . import alcatel, aruba, cisco, grandstream
 
-_BY_VENDOR = {"cisco": cisco.parse, "aruba": aruba.parse, "alcatel": alcatel.parse}
+_BY_VENDOR = {"cisco": cisco.parse, "aruba": aruba.parse, "alcatel": alcatel.parse,
+              "grandstream": grandstream.parse}
 
 
 def parse_outputs(platform_key: str, outputs: dict[str, str]) -> ParsedData:

@@ -1543,6 +1543,598 @@
     "vlans": 7
    },
    "warnings": []
+  },
+  "grandstream_gwn": {
+   "faceplate": [
+    [
+     "Eth1/0/1",
+     "AP"
+    ],
+    [
+     "Eth1/0/2",
+     "AP"
+    ],
+    [
+     "Eth1/0/3",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "Eth1/0/4",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "Eth1/0/5",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "Eth1/0/6",
+     "Activo sin MAC aprendida"
+    ],
+    [
+     "Eth1/0/7",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "Eth1/0/8",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "Eth1/0/9",
+     "Inactivo"
+    ],
+    [
+     "Eth1/0/10",
+     "Inactivo"
+    ],
+    [
+     "Eth1/0/11",
+     "Inactivo"
+    ],
+    [
+     "Eth1/0/12",
+     "Inactivo"
+    ],
+    [
+     "Eth1/0/13",
+     "Inactivo"
+    ],
+    [
+     "Eth1/0/14",
+     "Inactivo"
+    ],
+    [
+     "Eth1/0/15",
+     "Inactivo"
+    ],
+    [
+     "Eth1/0/16",
+     "Inactivo"
+    ],
+    [
+     "Eth1/0/17",
+     "Inactivo"
+    ],
+    [
+     "Eth1/0/18",
+     "Inactivo"
+    ],
+    [
+     "Eth1/0/19",
+     "Inactivo"
+    ],
+    [
+     "Eth1/0/20",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "Eth1/0/21",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "Eth1/0/22",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "Eth1/0/23",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "Eth1/0/24",
+     "Dispositivo Final (Host)"
+    ],
+    [
+     "Eth1/0/25",
+     "Switch"
+    ],
+    [
+     "Eth1/0/26",
+     "Inactivo"
+    ],
+    [
+     "Eth1/0/27",
+     "Inactivo"
+    ],
+    [
+     "Eth1/0/28",
+     "Inactivo"
+    ]
+   ],
+   "hostname": "GWN-DEMO-SW1",
+   "raw_commands": [
+    [
+     "show lldp neighbor",
+     true
+    ],
+    [
+     "show mac address-table dynamic",
+     true
+    ],
+    [
+     "show arp",
+     true
+    ],
+    [
+     "show interfaces brief",
+     true
+    ],
+    [
+     "show vlan",
+     true
+    ],
+    [
+     "show lag",
+     true
+    ],
+    [
+     "show info",
+     true
+    ],
+    [
+     "show version",
+     true
+    ]
+   ],
+   "rows": [
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "AP",
+     "ip": null,
+     "mac": "f4:e2:c6:33:8a:8c",
+     "mac_count": 3,
+     "mac_list": "60:8d:26:30:97:3b f2:bb:d1:78:d0:0c f4:e2:c6:33:8a:8c",
+     "method": "LLDP",
+     "name": "AP-PISO1",
+     "port": "Eth1/0/1",
+     "remote_port": "F4:E2:C6:33:8A:8C",
+     "status": "up",
+     "vendor": "Ubiquiti",
+     "vlan": "N:100 T:1,60,70-71,101"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "AP",
+     "ip": null,
+     "mac": "f4:e2:c6:81:8a:fc",
+     "mac_count": 2,
+     "mac_list": "62:f5:91:fa:4d:eb f4:e2:c6:81:8a:fc",
+     "method": "LLDP",
+     "name": "AP-PISO2",
+     "port": "Eth1/0/2",
+     "remote_port": "F4:E2:C6:81:8A:FC",
+     "status": "up",
+     "vendor": "Ubiquiti",
+     "vlan": "N:100 T:1,60,70-71,101"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": null,
+     "mac": "e0:d5:5e:4d:b2:eb",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "LLDP",
+     "name": null,
+     "port": "Eth1/0/3",
+     "remote_port": "E0:D5:5E:4D:B2:EB",
+     "status": "up",
+     "vendor": "GIGA-BYTE",
+     "vlan": "20 (U) +T:1"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": null,
+     "mac": "1c:1b:0d:b6:26:3c",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "LLDP",
+     "name": null,
+     "port": "Eth1/0/4",
+     "remote_port": "1C:1B:0D:B6:26:3C",
+     "status": "up",
+     "vendor": "GIGA-BYTE",
+     "vlan": "20 (U) +T:1"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": null,
+     "mac": "58:38:79:ba:6f:02",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "Access MAC",
+     "name": null,
+     "port": "Eth1/0/5",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "Ricoh",
+     "vlan": "20 (U) +T:1"
+    },
+    {
+     "category": "Activo sin MAC aprendida",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Eth1/0/6",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "",
+     "vlan": "20 (U) +T:1"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": null,
+     "mac": "f4:b5:20:99:0a:7c",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "LLDP",
+     "name": null,
+     "port": "Eth1/0/7",
+     "remote_port": "F4:B5:20:99:0A:7C",
+     "status": "up",
+     "vendor": "Biostar Microtech international",
+     "vlan": "20 (U) +T:1"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": null,
+     "mac": "00:23:24:f0:a3:43",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "LLDP",
+     "name": null,
+     "port": "Eth1/0/8",
+     "remote_port": "00:23:24:F0:A3:43",
+     "status": "up",
+     "vendor": "G-PRO COMPUTER",
+     "vlan": "20 (U) +T:1"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Eth1/0/9",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "20 (U) +T:1"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Eth1/0/10",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "20 (U) +T:1"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Eth1/0/11",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "20 (U) +T:1"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Eth1/0/12",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "20 (U) +T:1"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Eth1/0/13",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "20 (U) +T:1"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Eth1/0/14",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "20 (U) +T:1"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Eth1/0/15",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "20 (U) +T:1"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Eth1/0/16",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "20 (U) +T:1"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Eth1/0/17",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "20 (U) +T:1"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Eth1/0/18",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "20 (U) +T:1"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Eth1/0/19",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "20 (U) +T:1"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": null,
+     "mac": "04:ee:cd:e4:53:13",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "Access MAC",
+     "name": null,
+     "port": "Eth1/0/20",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "Prefijo no registrado en el IEEE",
+     "vlan": "44 (U) +T:1"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": null,
+     "mac": "04:ee:cd:1f:1a:a0",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "Access MAC",
+     "name": null,
+     "port": "Eth1/0/21",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "Prefijo no registrado en el IEEE",
+     "vlan": "44 (U) +T:1"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": null,
+     "mac": "04:ee:cd:4c:44:f5",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "Access MAC",
+     "name": null,
+     "port": "Eth1/0/22",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "Prefijo no registrado en el IEEE",
+     "vlan": "44 (U) +T:1"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": null,
+     "mac": "04:ee:cd:d2:36:f5",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "Access MAC",
+     "name": null,
+     "port": "Eth1/0/23",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "Prefijo no registrado en el IEEE",
+     "vlan": "44 (U) +T:1"
+    },
+    {
+     "category": "Dispositivo Final (Host)",
+     "device_type": "PC / Host",
+     "ip": null,
+     "mac": "04:ee:cd:be:38:4e",
+     "mac_count": 1,
+     "mac_list": null,
+     "method": "Access MAC",
+     "name": null,
+     "port": "Eth1/0/24",
+     "remote_port": null,
+     "status": "up",
+     "vendor": "Prefijo no registrado en el IEEE",
+     "vlan": "44 (U) +T:1"
+    },
+    {
+     "category": "Vecino Directo de Infraestructura",
+     "device_type": "Switch",
+     "ip": "10.20.1.72",
+     "mac": "a0:a0:01:8e:db:17",
+     "mac_count": 29,
+     "mac_list": "00:08:9b:eb:e5:31 00:0c:29:1a:5a:d8 00:0c:29:66:a8:6c 00:0c:29:6d:44:d9 00:0c:29:70:d3:35 00:0c:29:8b:3e:a5 00:0c:29:99:ec:22 00:0c:29:9e:2b:13 00:0c:29:d1:0e:5b 00:0c:29:eb:82:2f 00:0c:29:f5:7d:01 00:0c:5b:b2:f8:60 00:11:32:fa:85:2c 00:50:56:27:b0:0a 00:50:56:27:d2:ad 00:50:56:2e:42:83 00:50:56:35:ba:89 00:50:56:3d:c7:89 00:50:56:52:3a:96 00:50:56:75:e3:b1 00:50:56:7e:da:21 00:50:56:9b:02:03 00:50:56:c6:f4:cc 00:50:56:ff:f2:7f 28:80:23:e8:7b:e3 38:bd:7a:28:73:56 38:bd:7a:94:da:55 88:25:10:6a:10:b8 a0:a0:01:8e:db:17",
+     "method": "LLDP",
+     "name": "SW-CORE",
+     "port": "Eth1/0/25",
+     "remote_port": "1/1/50",
+     "status": "up",
+     "vendor": "HPE / Aruba",
+     "vlan": "N:1 T:20,44,60,70-71,100-101"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Eth1/0/26",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "N:1 T:20,44,60,70-71,100-101"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Eth1/0/27",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "N:1 T:20,44,60,70-71,100-101"
+    },
+    {
+     "category": "Inactivo",
+     "device_type": "-",
+     "ip": null,
+     "mac": null,
+     "mac_count": 0,
+     "mac_list": null,
+     "method": null,
+     "name": null,
+     "port": "Eth1/0/28",
+     "remote_port": null,
+     "status": "down",
+     "vendor": "",
+     "vlan": "N:1 T:20,44,60,70-71,100-101"
+    }
+   ],
+   "status": "ok",
+   "summary": {
+    "aps": 2,
+    "arp_en_tabla": 25,
+    "firewalls": 0,
+    "hosts": 10,
+    "macs_en_tabla": 47,
+    "phones": 0,
+    "puertos_activos": 14,
+    "puertos_inactivos": 14,
+    "puertos_total": 28,
+    "routers": 0,
+    "svis": 1,
+    "switches": 1,
+    "uplinks_no_admin": 0,
+    "vecinos_infra": 3,
+    "vlans": 8
+   },
+   "warnings": []
   }
  },
  "proyecto": {

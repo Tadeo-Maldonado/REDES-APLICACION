@@ -1,0 +1,30 @@
+The total count of IPv4 address neighbor tables is 25.
+  L3 Interface      IP address        HW address       Status   Aging time(s)   Interface
+----------------- --------------- ------------------ ---------- -------------- ----------
+VLAN 1            10.20.1.67    00:0c:29:d1:0e:5b  Dynamic    1040           1/0/25
+VLAN 1            10.20.1.251   00:0c:29:9e:2b:13  Dynamic    953            1/0/25
+VLAN 1            10.20.1.250   00:0c:29:1a:5a:d8  Dynamic    755            1/0/25
+VLAN 1            10.20.1.245   00:0c:29:70:d3:35  Dynamic    1089           1/0/25
+VLAN 1            10.20.1.244   00:0c:29:eb:82:2f  Dynamic    953            1/0/25
+VLAN 1            10.20.1.243   00:50:56:27:d2:ad  Dynamic    1040           1/0/25
+VLAN 1            10.20.1.241   28:80:23:e8:7b:e3  Dynamic    1071           1/0/25
+VLAN 1            10.20.1.240   00:0c:29:66:a8:6c  Dynamic    1040           1/0/25
+VLAN 1            10.20.1.225   00:50:56:75:e3:b1  Dynamic    1071           1/0/25
+VLAN 1            10.20.1.221   00:50:56:3d:c7:89  Dynamic    1071           1/0/25
+VLAN 1            10.20.1.220   00:50:56:7e:da:21  Dynamic    953            1/0/25
+VLAN 1            10.20.1.212   00:50:56:c6:f4:cc  Dynamic    953            1/0/25
+VLAN 1            10.20.1.211   00:50:56:35:ba:89  Dynamic    1071           1/0/25
+VLAN 1            10.20.1.209   38:bd:7a:94:da:55  Dynamic    1159           1/0/25
+VLAN 1            10.20.1.208   38:bd:7a:28:73:56  Dynamic    1097           1/0/25
+VLAN 1            10.20.1.144   00:50:56:52:3a:96  Dynamic    1071           1/0/25
+VLAN 1            10.20.1.142   00:0c:29:6d:44:d9  Dynamic    1071           1/0/25
+VLAN 1            10.20.1.115   00:50:56:ff:f2:7f  Dynamic    953            1/0/25
+VLAN 1            10.20.1.109   00:0c:29:99:ec:22  Dynamic    1071           1/0/25
+VLAN 1            10.20.1.82    00:50:56:9b:02:03  Dynamic    953            1/0/25
+VLAN 1            10.20.1.78    88:25:10:6a:10:b8  Dynamic    1119           1/0/25
+VLAN 1            10.20.1.75    00:0c:29:f5:7d:01  Dynamic    1040           1/0/25
+VLAN 1            10.20.1.74    00:0c:29:8b:3e:a5  Dynamic    953            1/0/25
+VLAN 1            10.20.1.73    00:50:56:27:b0:0a  Dynamic    1040           1/0/25
+VLAN 1            10.20.1.72    a0:a0:01:8e:db:17  Dynamic    1179           1/0/25
+
+Total number of entries: 25/25

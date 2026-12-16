@@ -1,0 +1,18 @@
+System Name      : GWN-DEMO-SW1
+System Location  : OFICINA
+System Contact   : Default
+Device Model     : GWN7803P
+MAC Address      : EC:74:D7:41:DB:02
+Mgmt Intf        : VLAN 1
+IP Address       : 10.20.1.210
+Subnet Mask      : 255.255.255.0
+Loader Version   : 1.0.0.4
+Loader Date      : Mar 26 2025 - 12:37:06
+Firmware Version : 1.0.17.11
+Firmware Date    : Jul 03 2026 - 11:42:29
+Hardware Version : V2.2A
+PN Series Number : 0000000000A
+SN Series Number : 00DEMO0000
+System Object ID : 1.3.6.1.4.1.42397
+System Up Time   : 73 day(s), 19 hour(s), 3 min(s), 39 sec(s)
+Power On Time    : 124 day(s), 16 hour(s), 5 min(s), 40 sec(s)

@@ -1,0 +1,51 @@
+ VID  | MAC Address       | Type              | Ports
+------+-------------------+-------------------+----------------
+    1 | 00:08:9B:EB:E5:31 | Dynamic           | eth1/0/25
+    1 | 00:0C:29:66:A8:6C | Dynamic           | eth1/0/25
+    1 | 00:0C:29:1A:5A:D8 | Dynamic           | eth1/0/25
+    1 | 00:0C:29:8B:3E:A5 | Dynamic           | eth1/0/25
+    1 | 00:0C:29:D1:0E:5B | Dynamic           | eth1/0/25
+    1 | 00:0C:29:6D:44:D9 | Dynamic           | eth1/0/25
+    1 | 00:0C:29:EB:82:2F | Dynamic           | eth1/0/25
+    1 | 00:0C:29:99:EC:22 | Dynamic           | eth1/0/25
+    1 | 00:0C:29:9E:2B:13 | Dynamic           | eth1/0/25
+    1 | 00:0C:29:F5:7D:01 | Dynamic           | eth1/0/25
+    1 | 00:0C:29:70:D3:35 | Dynamic           | eth1/0/25
+    1 | 00:0C:5B:B2:F8:60 | Dynamic           | eth1/0/25
+    1 | 00:11:32:FA:85:2C | Dynamic           | eth1/0/25
+   20 | 00:23:24:F0:A3:43 | Dynamic           | eth1/0/8
+    1 | 00:50:56:27:B0:0A | Dynamic           | eth1/0/25
+  100 | 00:50:56:2E:42:83 | Dynamic           | eth1/0/25
+    1 | 00:50:56:C6:F4:CC | Dynamic           | eth1/0/25
+    1 | 00:50:56:75:E3:B1 | Dynamic           | eth1/0/25
+    1 | 00:50:56:27:D2:AD | Dynamic           | eth1/0/25
+    1 | 00:50:56:35:BA:89 | Dynamic           | eth1/0/25
+    1 | 00:50:56:FF:F2:7F | Dynamic           | eth1/0/25
+    1 | 00:50:56:3D:C7:89 | Dynamic           | eth1/0/25
+    1 | 00:50:56:7E:DA:21 | Dynamic           | eth1/0/25
+    1 | 00:50:56:9B:02:03 | Dynamic           | eth1/0/25
+    1 | 00:50:56:52:3A:96 | Dynamic           | eth1/0/25
+   44 | 04:EE:CD:BE:38:4E | Dynamic           | eth1/0/24
+   44 | 04:EE:CD:1F:1A:A0 | Dynamic           | eth1/0/21
+   44 | 04:EE:CD:E4:53:13 | Dynamic           | eth1/0/20
+   44 | 04:EE:CD:D2:36:F5 | Dynamic           | eth1/0/23
+   44 | 04:EE:CD:4C:44:F5 | Dynamic           | eth1/0/22
+   20 | 1C:1B:0D:B6:26:3C | Dynamic           | eth1/0/4
+    1 | 28:80:23:E8:7B:E3 | Dynamic           | eth1/0/25
+    1 | 38:BD:7A:28:73:56 | Dynamic           | eth1/0/25
+    1 | 38:BD:7A:94:DA:55 | Dynamic           | eth1/0/25
+  100 | 38:BD:7A:94:DA:55 | Dynamic           | eth1/0/25
+   20 | 58:38:79:BA:6F:02 | Dynamic           | eth1/0/5
+  101 | 60:8D:26:30:97:3B | Dynamic           | eth1/0/1
+   71 | 62:F5:91:FA:4D:EB | Dynamic           | eth1/0/2
+    1 | 88:25:10:6A:10:B8 | Dynamic           | eth1/0/25
+    1 | A0:A0:01:8E:DB:17 | Dynamic           | eth1/0/25
+   20 | E0:D5:5E:4D:B2:EB | Dynamic           | eth1/0/3
+   60 | F2:BB:D1:78:D0:0C | Dynamic           | eth1/0/1
+   20 | F4:B5:20:99:0A:7C | Dynamic           | eth1/0/7
+  100 | F4:E2:C6:81:8A:FC | Dynamic           | eth1/0/2
+  101 | F4:E2:C6:81:8A:FC | Dynamic           | eth1/0/2
+  100 | F4:E2:C6:33:8A:8C | Dynamic           | eth1/0/1
+  101 | F4:E2:C6:33:8A:8C | Dynamic           | eth1/0/1
+
+Total number of entries: 47

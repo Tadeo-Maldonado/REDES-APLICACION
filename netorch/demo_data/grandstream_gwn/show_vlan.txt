@@ -1,0 +1,47 @@
+ VID : 1
+ VLAN Name : default
+ Untagged Ports : eth1/0/25-1/0/28,lag1-8
+ Tagged Ports : eth1/0/1-1/0/24
+ Type : Default
+
+ VID : 20
+ VLAN Name : VLAN20
+ Untagged Ports : eth1/0/3-1/0/19
+ Tagged Ports : eth1/0/25-1/0/28
+ Type : Static
+
+ VID : 44
+ VLAN Name : VLAN44
+ Untagged Ports : eth1/0/20-1/0/24
+ Tagged Ports : eth1/0/25-1/0/28
+ Type : Static
+
+ VID : 60
+ VLAN Name : VLAN60
+ Untagged Ports : ---
+ Tagged Ports : eth1/0/1-1/0/2,eth1/0/25-1/0/28
+ Type : Static
+
+ VID : 70
+ VLAN Name : VLAN70
+ Untagged Ports : ---
+ Tagged Ports : eth1/0/1-1/0/2,eth1/0/25-1/0/28
+ Type : Static
+
+ VID : 71
+ VLAN Name : VLAN71
+ Untagged Ports : ---
+ Tagged Ports : eth1/0/1-1/0/2,eth1/0/25-1/0/28
+ Type : Static
+
+ VID : 100
+ VLAN Name : VLAN100
+ Untagged Ports : eth1/0/1-1/0/2
+ Tagged Ports : eth1/0/25-1/0/28
+ Type : Static
+
+ VID : 101
+ VLAN Name : VLAN101
+ Untagged Ports : ---
+ Tagged Ports : eth1/0/1-1/0/2,eth1/0/25-1/0/28
+ Type : Static

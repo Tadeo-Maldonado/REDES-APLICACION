@@ -1,0 +1,9 @@
+    Port   |   Device ID       |     Port ID      |      SysName      |  Capabilities  |  TTL
+ --------- + ----------------- + ---------------- + ----------------- + -------------- + -----
+  eth1/0/1 | F4:E2:C6:33:8A:8C |F4:E2:C6:33:8A:8C |  AP-PISO1 |Bridge, WLAN, Router |   113
+  eth1/0/2 | F4:E2:C6:81:8A:FC |F4:E2:C6:81:8A:FC |  AP-PISO2 |Bridge, WLAN, Router |   116
+  eth1/0/3 | E0:D5:5E:4D:B2:EB |E0:D5:5E:4D:B2:EB |                   |                |  3371
+  eth1/0/4 | 1C:1B:0D:B6:26:3C |1C:1B:0D:B6:26:3C |                   |                |  3592
+  eth1/0/7 | F4:B5:20:99:0A:7C |F4:B5:20:99:0A:7C |                   |                |  3274
+  eth1/0/8 | 00:23:24:F0:A3:43 |00:23:24:F0:A3:43 |                   |                |  2986
+ eth1/0/25 | A0:A0:01:8E:DB:17 |           1/1/50 |            SW-CORE | Bridge, Router |   103

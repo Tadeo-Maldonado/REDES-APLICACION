@@ -18,6 +18,7 @@ class Platform:
     textfsm_platform: str  # prefijo de ntc-templates
     commands: dict[str, list[str]] = field(default_factory=dict)
     demo_key: str = ""     # carpeta de demo_data a usar si no tiene una propia
+    connection_class: str = ""  # clase Netmiko propia (ruta), si Netmiko no la trae
 
     @property
     def demo_dir(self) -> str:
@@ -114,6 +115,22 @@ PLATFORMS: dict[str, Platform] = {
             "lags": ["show linkagg port"],
         },
     ),
+    "grandstream_gwn": Platform(
+        key="grandstream_gwn",
+        label="Grandstream GWN78xx (GWN7801/7802/7803/7806, GWN7811/7812/7813/7816, GWN7830/7831/7832)",
+        vendor="grandstream", netmiko_type="grandstream_gwn", textfsm_platform="",
+        connection_class="netorch.connections.GrandstreamGWNSSH",
+        commands={
+            "neighbors_lldp": ["show lldp neighbor"],
+            "mac": ["show mac address-table dynamic", "show mac address-table"],
+            "arp": ["show arp"],
+            "interfaces": ["show interfaces brief"],
+            "vlans": ["show vlan"],
+            "lags": ["show lag"],
+            # Nombre, modelo, VLAN e IP de gestión
+            "info": ["show info"],
+        },
+    ),
 }
 
 
@@ -128,6 +145,7 @@ def platform_choices() -> dict[str, str]:
 
 
 _HINTS = [   # (palabras clave, plataforma) en orden de prioridad
+    (("grandstream", "gwn78", "gwn 78"), "grandstream_gwn"),
     (("nexus", "nx-os", "nxos", "n9k", "n7k", "n5k", "n3k"), "cisco_nxos"),
     (("ios-xe", "iosxe", "ios xe", "cisco_xe", "c9", "cat9", "9200", "9300", "9400", "9500",
       "9600", "3650", "3850"), "cisco_xe"),

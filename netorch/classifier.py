@@ -21,7 +21,7 @@ from typing import Optional
 
 from .models import (CAT_DOWN, CAT_HOST, CAT_INFRA, CAT_LAG_MEMBER, CAT_ROUTED, CAT_TRUNK_EMPTY,
                      CAT_UNMANAGED, CAT_UP_NO_MAC, Interface, Neighbor, ParsedData, PortRow)
-from .utils import compact_vlan_list, normalize_port, short_hostname
+from .utils import compact_vlan_list, normalize_mac, normalize_port, short_hostname
 
 FW_REGEX = re.compile(r"\bpa-(?:\d|vm)|\basa\s?\d|adaptive security")
 FW_KEYWORDS = ("fortigate", "fortinet", "palo alto", "pan-os", "firepower",
@@ -48,7 +48,17 @@ def neighbor_type(n: Neighbor) -> str:
         return "Router"
     if "Station" in caps:
         return "Servidor / Host (LLDP)"
+    if not caps and not n.platform and _is_anonymous(n):
+        # Equipo final que manda LLDP sin nombre, descripción ni capacidades (PC, impresora,
+        # cámara...): no es infraestructura.
+        return "PC / Host"
     return "Otro (CDP/LLDP)"
+
+
+def _is_anonymous(n: Neighbor) -> bool:
+    """Sin nombre real: vacío o el propio chassis-id/MAC como nombre."""
+    name = (n.name or "").strip()
+    return not name or name == "desconocido" or bool(normalize_mac(name))
 
 
 def _vlan_text(iface: Optional[Interface]) -> str:
@@ -164,10 +174,12 @@ def build_port_map(data: ParsedData) -> list[PortRow]:
                 if mac:
                     known_macs.add(mac)
                 # Un servidor/PC que habla LLDP es un host final, no infraestructura
-                category = CAT_HOST if ntype == "Servidor / Host (LLDP)" else CAT_INFRA
+                category = CAT_HOST if ntype in ("Servidor / Host (LLDP)", "PC / Host") \
+                    else CAT_INFRA
                 rows.append(PortRow(
                     port=port, status=status if status != "unknown" else "up", vlan=vlan,
-                    device_type=ntype, category=category, name=n.name,
+                    device_type=ntype, category=category,
+                    name=None if _is_anonymous(n) else n.name,
                     mac=mac, ip=n.mgmt_ip or (ip_for(mac) if mac else None),
                     method=protos, mac_count=len(macs), remote_port=n.remote_port,
                     mac_list=mac_text(macs),

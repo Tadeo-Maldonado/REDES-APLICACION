@@ -80,6 +80,7 @@ BRANDS: list[tuple[str, str, str]] = [
     (r"^bosch security", "Bosch Security", "Videovigilancia / seguridad"),
     (r"^pelco\b", "Pelco", "Videovigilancia"),
     (r"ezviz", "EZVIZ", "Videovigilancia"),
+    (r"^grandstream", "Grandstream", "Telefonía IP / Red"),
     (r"^polycom", "Polycom / Poly", "Telefonía IP"),
     (r"^yealink", "Yealink", "Telefonía IP"),
     (r"^grandstream", "Grandstream", "Telefonía IP"),

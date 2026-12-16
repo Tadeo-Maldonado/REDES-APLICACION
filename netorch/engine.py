@@ -86,6 +86,9 @@ class NetmikoSession:
         from netmiko.exceptions import NetmikoAuthenticationException
 
         platform = PLATFORMS[target.platform]
+        if platform.connection_class:          # equipos que Netmiko no trae de fábrica
+            from .connections import load_connection_class
+            ConnectHandler = load_connection_class(platform.connection_class)  # noqa: N806
         params = {
             "device_type": platform.netmiko_type,
             "host": target.host,

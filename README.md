@@ -7,8 +7,10 @@ tablas MAC/ARP globales. Todo se guarda **localmente** y organizado por **proyec
 
 Vendors: **Cisco Catalyst IOS (2960, 3560, 3750, 4500…), Cisco Catalyst IOS-XE (3650, 3850,
 9200, 9300, 9400, 9500…), Cisco Nexus NX-OS, Aruba AOS-S / ProCurve, Aruba AOS-CX y
-Alcatel-Lucent Enterprise AOS 6/8 (OS6860, OS6900…).** Al importar un CSV, el vendor puede
-escribirse como modelo ("Catalyst 9300", "2960X", "Nexus 9k", "OS6860", "Aruba 6300"…).
+Alcatel-Lucent Enterprise AOS 6/8 (OS6860, OS6900…) y Grandstream GWN78xx (GWN7801/7802/
+7803/7806, GWN7811/7812/7813/7816, GWN7830/7831/7832, con sus variantes P/Pro).** Al importar
+un CSV, el vendor puede escribirse como modelo ("Catalyst 9300", "2960X", "Nexus 9k", "OS6860",
+"Aruba 6300", "GWN7803P"…).
 
 ## Inicio rápido
 
@@ -124,19 +126,23 @@ Detalles por vendor:
 - Alcatel AOS 8 (OS6860, OS6900, OS6560…) no muestra el estado del enlace en
   `show interfaces status`; se toma de `show interfaces alias` (que también trae la
   descripción) y, si no está, se deduce de la velocidad detectada.
+- Grandstream GWN78xx pide `Press <Enter> to continue...` al entrar por SSH; NetOrch lo
+  atiende solo. Por fábrica la VLAN 1 queda tagged en los puertos de acceso, así que
+  "1 untagged + VLAN 1 tagged" se muestra como acceso (`20 (U) +T:1`). La IP de gestión
+  se toma de `show info`. La serie GWN77xx (no administrable/lite) no aplica.
 - Cada comando tiene alternativas (p. ej. `show mac-address-table` → `show mac-learning`
   en AOS 8); si una falla por sintaxis se intenta la siguiente y ambas quedan en los Raw logs.
 
 ### Comandos por plataforma
 
-| Dato | Cisco Catalyst IOS / IOS-XE | Cisco Nexus NX-OS | Aruba AOS-S | Aruba AOS-CX | Alcatel AOS 6/8 (OS6860) |
-|---|---|---|---|---|---|
-| Vecinos | `show cdp neighbors detail`, `show lldp neighbors detail` | igual | `show lldp info remote-device detail` | `show lldp neighbor-info detail` | `show lldp remote-system` |
-| MAC | `show mac address-table` | `show mac address-table` | `show mac-address` | `show mac-address-table` | `show mac-address-table` → `show mac-learning` (AOS 8) |
-| ARP | `show ip arp` | `show ip arp vrf all` | `show arp` | `show arp all-vrfs` | `show arp` |
-| Puertos | `show interfaces status`, `show interfaces trunk` | `show interface status`, `show interface trunk` | `show interfaces brief` | `show interface brief`, `show running-config interface` | `show interfaces status`, `show interfaces alias` |
-| VLANs / SVIs | `show vlan brief`, `show ip interface brief` | ídem + `vrf all` | `show vlans`, `show vlans <id>`, `show ip` | `show vlan`, `show ip interface brief` | `show vlan`, `show vlan members` → `show vlan port` (AOS 6), `show ip interface` |
-| LAG | `show etherchannel summary` | `show port-channel summary` | `show trunks` | (de la configuración `lag N`) | `show linkagg port` |
+| Dato | Cisco Catalyst IOS / IOS-XE | Cisco Nexus NX-OS | Aruba AOS-S | Aruba AOS-CX | Alcatel AOS 6/8 (OS6860) | Grandstream GWN78xx |
+|---|---|---|---|---|---|---|
+| Vecinos | `show cdp neighbors detail`, `show lldp neighbors detail` | igual | `show lldp info remote-device detail` | `show lldp neighbor-info detail` | `show lldp remote-system` | `show lldp neighbor` |
+| MAC | `show mac address-table` | `show mac address-table` | `show mac-address` | `show mac-address-table` | `show mac-address-table` → `show mac-learning` (AOS 8) | `show mac address-table dynamic` |
+| ARP | `show ip arp` | `show ip arp vrf all` | `show arp` | `show arp all-vrfs` | `show arp` | `show arp` |
+| Puertos | `show interfaces status`, `show interfaces trunk` | `show interface status`, `show interface trunk` | `show interfaces brief` | `show interface brief`, `show running-config interface` | `show interfaces status`, `show interfaces alias` | `show interfaces brief` |
+| VLANs / SVIs | `show vlan brief`, `show ip interface brief` | ídem + `vrf all` | `show vlans`, `show vlans <id>`, `show ip` | `show vlan`, `show ip interface brief` | `show vlan`, `show vlan members` → `show vlan port` (AOS 6), `show ip interface` | `show vlan`, `show info` |
+| LAG | `show etherchannel summary` | `show port-channel summary` | `show trunks` | (de la configuración `lag N`) | `show linkagg port` | `show lag` |
 
 ## Estructura
 
