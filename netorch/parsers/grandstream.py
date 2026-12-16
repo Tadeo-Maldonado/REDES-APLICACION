@@ -131,7 +131,7 @@ def parse_lags(text: str) -> dict[str, list[str]]:
 
 
 def apply_info(text: str, vlans: dict[int, Vlan]) -> None:
-    """IP de gestión: «Mgmt Intf : VLAN 1» + «IP Address : 192.168.1.210»."""
+    """IP de gestión: «Mgmt Intf : VLAN 1» + «IP Address : 10.20.1.210»."""
     mgmt = re.search(r"Mgmt Intf\s*:\s*VLAN\s*(\d+)", text or "", re.I)
     ip = re.search(r"^\s*IP Address\s*:\s*(\S+)", text or "", re.I | re.M)
     if mgmt and ip and IPV4.fullmatch(ip.group(1)):
